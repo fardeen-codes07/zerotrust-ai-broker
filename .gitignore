@@ -13,3 +13,5 @@
 /evidence/audit/*.jsonl
 !/evidence/audit/audit-smoke.jsonl
 /.venv-sentinel/
+
+broker/.sentinel/
