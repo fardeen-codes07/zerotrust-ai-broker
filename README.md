@@ -2,7 +2,7 @@
 
 ## Team
 
-Hex Appeal | Techfest Team ID TM-8210B352253 | Fardeen, Shivam | VIT Chennai. Member roles and contact details were not provided.
+Hex Appeal | Techfest Team ID TM-8210B352253 | VIT Chennai. Member roles and contact details were not provided.
 
 Competition package for Techfest 2026-27. The broker uses the supplied Sentinel MCP kit, catalogue-driven least-privilege policy, deterministic content signals, explainable ALLOW / MONITOR / STEP_UP / BLOCK decisions, and a SHA-256 chained JSONL audit log.
 
