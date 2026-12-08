@@ -1,6 +1,6 @@
 ﻿# Demo Storyboard (draft, no recording)
 
-1. **Intro (0:00–0:30):** Title and real team names, after supplied.
+1. **Intro (0:00–0:30):** Title: Hex Appeal, Team ID TM-8210B352253; members Fardeen and Shivam; VIT Chennai.
 2. **Architecture (0:30–1:10):** `diagrams/architecture.png`; identify broker trust boundary, tool server, audit, and read-only local audit dashboard.
 3. **Identity and least privilege (1:10–2:00):** Show actual regression test output and policy scopes.
 4. **Egress controls (2:00–2:50):** Explain generic sensitive labels and public ACL policy using synthetic tests.

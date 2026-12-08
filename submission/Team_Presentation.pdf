@@ -10,7 +10,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
 endobj
 4 0 obj
-<< /Length 527 >>
+<< /Length 614 >>
 stream
 BT
 /F1 16 Tf
@@ -18,19 +18,22 @@ BT
 (Team Presentation) Tj
 /F1 11 Tf
 1 0 0 1 52 758 Tm
-(6 minute, 9 slide outline. Use placeholders until the team supplies its) Tj
-/F1 11 Tf
-1 0 0 1 52 744 Tm
-(  names; do not imply a recording exists.) Tj
+(6 minute, 9 slide outline. Draft presentation script; no recording exists.) Tj
 /F1 16 Tf
-1 0 0 1 52 723 Tm
+1 0 0 1 52 737 Tm
 (Slide 1 -  ZeroTrust AI \(0:00-0:25\)) Tj
 /F1 11 Tf
+1 0 0 1 52 705 Tm
+(Team Hex Appeal  |  Techfest Team ID TM-8210B352253  |  Members: Fardeen) Tj
+/F1 11 Tf
 1 0 0 1 52 691 Tm
-([TEAM NAME] \267 [MEMBER 1 NAME] \267 [MEMBER 2 NAME]. State the problem: agents) Tj
+(  and Shivam  |  Institute: VIT Chennai  |  Roles/contact: Not provided.) Tj
 /F1 11 Tf
 1 0 0 1 52 677 Tm
-(  can turn untrusted text into tool actions with real data consequences.) Tj
+(  State the problem: agents can turn untrusted text into tool actions with) Tj
+/F1 11 Tf
+1 0 0 1 52 663 Tm
+(  real data consequences.) Tj
 ET
 endstream
 endobj
@@ -204,7 +207,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 476 >>
+<< /Length 486 >>
 stream
 BT
 /F1 16 Tf
@@ -218,10 +221,10 @@ BT
 (  is unverified. The read-only dashboard passed a smoke test; no) Tj
 /F1 11 Tf
 1 0 0 1 52 723 Tm
-(  screenshot or recording exists. Ask for remaining team details and) Tj
+(  screenshot or recording exists. Complete external submission only after) Tj
 /F1 11 Tf
 1 0 0 1 52 709 Tm
-(  complete external submission only after review.) Tj
+(  review; roles and contact details were not provided.) Tj
 ET
 endstream
 endobj
@@ -238,26 +241,26 @@ xref
 0000000064 00000 n 
 0000000175 00000 n 
 0000000272 00000 n 
-0000000850 00000 n 
-0000000976 00000 n 
-0000001405 00000 n 
-0000001531 00000 n 
-0000002186 00000 n 
-0000002312 00000 n 
-0000002775 00000 n 
-0000002903 00000 n 
-0000003351 00000 n 
-0000003479 00000 n 
-0000003976 00000 n 
-0000004104 00000 n 
-0000004496 00000 n 
-0000004624 00000 n 
-0000005108 00000 n 
-0000005236 00000 n 
-0000005764 00000 n 
-0000005892 00000 n 
+0000000937 00000 n 
+0000001063 00000 n 
+0000001492 00000 n 
+0000001618 00000 n 
+0000002273 00000 n 
+0000002399 00000 n 
+0000002862 00000 n 
+0000002990 00000 n 
+0000003438 00000 n 
+0000003566 00000 n 
+0000004063 00000 n 
+0000004191 00000 n 
+0000004583 00000 n 
+0000004711 00000 n 
+0000005195 00000 n 
+0000005323 00000 n 
+0000005861 00000 n 
+0000005989 00000 n 
 trailer
 << /Size 23 /Root 1 0 R /Info 22 0 R >>
 startxref
-5992
+6089
 %%EOF

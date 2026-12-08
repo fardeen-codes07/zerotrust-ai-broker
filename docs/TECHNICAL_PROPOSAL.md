@@ -1,5 +1,6 @@
 ﻿# Technical Proposal
 
+**Team:** Hex Appeal | **Techfest Team ID:** TM-8210B352253 | **Members:** Fardeen, Shivam | **Institute:** VIT Chennai | **Roles/contact:** Not provided
 ## Problem and threat model
 
 Autonomous agents can invoke high-impact enterprise tools while processing untrusted prompts and retrieved content. Direct and indirect injection, confused-deputy behavior, excess privilege, sensitive-data egress, and audit tampering are in scope. Five role-specific agents are separated by a catalogue-backed MCP broker. The public-access ACL case and labelled-sensitive-content egress regression pass in the three Bronze replay runs; the broader threat model and residual risks are in `THREAT_MODEL.md`.

@@ -1,0 +1,4 @@
+Placeholder search output:
+Scope: project text including docs/, submission/, submission/video/, and evidence; excluded .git, virtual environments, caches, immutable sentinel-sandbox/, and binary PDFs (scanned separately).
+No matching placeholders found.
+PDF files scanned: 6; identity placeholders in PDFs: 0; PDFs missing any supplied identity field: 0.

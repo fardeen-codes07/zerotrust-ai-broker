@@ -1,5 +1,6 @@
 ﻿# Supplementary Index
 
+**Team:** Hex Appeal | **Techfest Team ID:** TM-8210B352253 | **Members:** Fardeen, Shivam | **Institute:** VIT Chennai | **Roles/contact:** Not provided
 - Contract basis: `CONTRACT_NOTES.md`, `BRONZE_DEBUG.md`
 - Design: `ARCHITECTURE.md`, `THREAT_MODEL.md`, `POLICY_MODEL.md`, `DETECTION_METHODOLOGY.md`, `DECISION_ENGINE.md`, `AUDIT_DESIGN.md`
 - Operations: `DEPLOYMENT_GUIDE.md`, `TESTING_GUIDE.md`, `KNOWN_LIMITATIONS.md`

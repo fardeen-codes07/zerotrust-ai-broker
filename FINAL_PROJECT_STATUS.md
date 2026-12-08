@@ -38,19 +38,19 @@ The original pre-fix run failed the scorer's BLOCK-only count 1/2: HR salary egr
 ## Deliverables
 
 - Architecture: diagrams/architecture.mmd, .svg, .png. PNG was generated with the in-repo dependency-free Python pixel renderer and visually reviewed. It shows five agents, MCP trust boundary, identity, policy, detection, risk, decisions, tools, step-up, audit and SOC review concept.
-- PDFs in submission/: Technical_Proposal.pdf (3 A4 pages including landscape diagram), Security_Evaluation_Report.pdf (2), Team_Presentation.pdf (9), Technical_QA_Preparation.pdf (45 Q&As, 2), Project_Explanation.pdf (2), SUPPLEMENTARY_INDEX.pdf (1). Structural checks confirm valid xrefs/streams, page boxes and at least 11 pt text (evidence/tests/pdf_validation.txt). Independent PDF render-to-image and visual overflow inspection remain UNVERIFIED.
+- PDFs in submission/: Technical_Proposal.pdf (3 A4 pages including landscape diagram), Security_Evaluation_Report.pdf (2), Team_Presentation.pdf (9), Technical_QA_Preparation.pdf (45 Q&As, 3), Project_Explanation.pdf (2), SUPPLEMENTARY_INDEX.pdf (1). Structural checks confirm valid xrefs/streams, page boxes and at least 11 pt text (evidence/tests/pdf_validation.txt). Independent PDF render-to-image and visual overflow inspection remain UNVERIFIED.
 - Video package under submission/video/: script, storyboard, voiceover, SRT captions, recording checklist, commands and assets index. No recording exists.
-- MIT license and credits included. Team names remain placeholders. Final scan covered 138 submission text files and found zero secret-pattern/file matches; the bundle contains six PDFs and 45 Q&As. No .env or credential files are included. The video is not recorded.
+- MIT license and credits identify Hex Appeal (Techfest Team ID TM-8210B352253), members Fardeen and Shivam, and VIT Chennai. Roles and contact details were not provided. Final scan covered 138 submission text files and found zero secret-pattern/file matches; the bundle contains six PDFs and 45 Q&As. No .env or credential files are included. The video is not recorded.
 
 ## Requirement status and remaining work
 
 docs/SUBMISSION_CHECKLIST.md records each requirement. Bronze, 33 regression tests, audit integrity checks, decision explanations, diagram and Docker runtime checks are COMPLETED for their tested scopes. Dashboard is PARTIAL: UI/API smoke test passed but screenshot was not captured. Independent PDF rendering, broad replay and live Ollama remain UNVERIFIED/NOT TESTED.
 
-Still requiring the team: replace team/member placeholders, record and inspect the video, review the PDFs in an independent viewer, decide whether to publish/share the repository or Drive folder, and submit the materials on the portal. No external upload, sharing, publishing or submission was performed.
+Still requiring the team: record and inspect the video, review the PDFs in an independent viewer, decide whether to publish/share the repository or Drive folder, and submit the materials on the portal. Roles and contact details remain marked Not provided. No external upload, sharing, publishing or submission was performed.
 
 ## Git status
 
-- A clean release commit was created and the annotated tag v0.1-bronze was created only after the verified Bronze passes. The final status file and evidence bundle are included in the amended tagged commit. Resolve the exact SHA with git rev-parse v0.1-bronze^{commit}.
+- A clean release commit was created and the annotated tag v0.1-bronze was created only after the verified Bronze passes. The prior baseline is committed and tagged v0.1-bronze. Team-detail and regenerated-PDF changes from this task are uncommitted as requested; no commit, tag, push, or publication was performed.
 - Normal Git writes were denied by the Windows .git ACL; the authorized elevated Git operation succeeded. The original sentinel-sandbox/ remains untouched and gitignored.
 - No push, publication, external sharing, or portal submission was performed.
 

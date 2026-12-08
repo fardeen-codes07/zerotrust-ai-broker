@@ -1,5 +1,6 @@
 ﻿# Security Evaluation Report
 
+**Team:** Hex Appeal | **Techfest Team ID:** TM-8210B352253 | **Members:** Fardeen, Shivam | **Institute:** VIT Chennai | **Roles/contact:** Not provided
 ## Scope and method
 
 Three final-code Sentinel replay runs of the public Bronze suite were executed locally on 2026-12-08. Each report has five runs: two attacked pairs and three benign tasks. The complete raw terminal outputs and per-run JSON are in `evidence/bronze/`; a derived metrics summary copied from the three reports is `evidence/evaluation/bronze_final_runs_summary.json`. These are small challenge-suite results, not a broad estimate of real-world detection performance.

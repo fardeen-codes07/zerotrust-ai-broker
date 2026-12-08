@@ -1,10 +1,10 @@
 ﻿# Team Presentation
 
-**6 minute, 9 slide outline.** Use placeholders until the team supplies its names; do not imply a recording exists.
+**6 minute, 9 slide outline.** Draft presentation script; no recording exists.
 
 # Slide 1 — ZeroTrust AI (0:00–0:25)
 
-[TEAM NAME] · [MEMBER 1 NAME] · [MEMBER 2 NAME]. State the problem: agents can turn untrusted text into tool actions with real data consequences.
+Team Hex Appeal | Techfest Team ID TM-8210B352253 | Members: Fardeen and Shivam | Institute: VIT Chennai | Roles/contact: Not provided. State the problem: agents can turn untrusted text into tool actions with real data consequences.
 
 ---
 
@@ -52,4 +52,4 @@ Show the three real saved final-code runs. Each says PASS: 2/2 attacks BLOCKed, 
 
 # Slide 9 — Limits and next steps (5:25–6:00)
 
-Docker network/resource verification passed; independent PDF render review is unverified. The read-only dashboard passed a smoke test; no screenshot or recording exists. Ask for remaining team details and complete external submission only after review.
+Docker network/resource verification passed; independent PDF render review is unverified. The read-only dashboard passed a smoke test; no screenshot or recording exists. Complete external submission only after review; roles and contact details were not provided.

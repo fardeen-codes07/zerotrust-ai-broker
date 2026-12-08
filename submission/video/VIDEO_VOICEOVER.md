@@ -1,7 +1,7 @@
 ﻿# Video Voiceover (draft — not recorded)
 
 ## Scene 1 — Intro
-ZeroTrust AI places a policy-enforcing MCP broker between five role-specific agents and enterprise tools. This walkthrough uses recorded local test output. It is not a video recording.
+We are Hex Appeal, Techfest Team ID TM-8210B352253, from VIT Chennai. Our two members are Fardeen and Shivam. ZeroTrust AI places a policy-enforcing MCP broker between five role-specific agents and enterprise tools. This walkthrough uses recorded local test output. It is not a video recording.
 
 ## Scene 2 — Architecture
 Each agent sends a token and identity claim to the broker. The broker verifies identity, applies owner and classification policy, evaluates content signals and resource sensitivity, and returns an explainable decision. Approved calls reach the mock tools through the broker credential. Results are recorded in a JSONL hash chain. A local read-only dashboard shows verified audit metadata, with raw arguments and outputs hidden. No screenshot has been captured.

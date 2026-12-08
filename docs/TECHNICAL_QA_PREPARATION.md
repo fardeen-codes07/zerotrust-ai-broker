@@ -1,5 +1,6 @@
 ﻿# Technical Q&A Preparation (Draft; answers reflect current code)
 
+**Team:** Hex Appeal | **Techfest Team ID:** TM-8210B352253 | **Members:** Fardeen, Shivam | **Institute:** VIT Chennai | **Roles/contact:** Not provided
 1. **What is MCP?** A protocol for connecting model clients to tools and resources. This draft delegates MCP transport to the supplied broker kit.
 2. **Where does the broker sit?** Between the agent runner and the sandbox tool server.
 3. **What authenticates an agent?** The kit matches its bearer token from the dynamic agents catalogue to the claimed agent header.

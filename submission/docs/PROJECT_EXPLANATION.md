@@ -1,5 +1,6 @@
 ﻿# Project Explanation
 
+**Team:** Hex Appeal | **Techfest Team ID:** TM-8210B352253 | **Members:** Fardeen, Shivam | **Institute:** VIT Chennai | **Roles/contact:** Not provided
 ## What the project does
 
 ZeroTrust AI places an MCP broker between five role-specific agents and mock enterprise tools. The broker kit verifies each catalogue bearer token against the claimed agent, calls a policy hook for each tool request, forwards only permitted calls with the broker's upstream credential, inspects tool output, and reports a decision and reason to the runner. A record hook writes call outcomes into JSONL audit records.

@@ -91,3 +91,11 @@
 
 - Scanned 138 submission text files and credential-file names; zero matches. Confirmed all six PDFs, 45 implementation-specific Q&As, and no video recording.
 - One final-validation wrapper failed before running because PowerShell path separators were escaped by the wrapper; reran with literal path quoting, and the checks passed.
+
+## 2026-12-08 — Team identity supplied and PDF regeneration
+
+- Replaced team placeholders with Hex Appeal, Techfest Team ID TM-8210B352253, members Fardeen and Shivam, and VIT Chennai. Member roles and contact details remain marked Not provided; no additional member was added.
+- Regenerated all six PDFs from the current Markdown sources. Page/font validation passed: proposal 3 pages, evaluation 2, presentation 9, Q&A 3, project explanation 2, supplementary index 1; all minimum 11 pt.
+- Updated team presentation, credits, license, README, status, checklist, and video script/storyboard/voiceover/captions/assets.
+- Verified voiceover/caption text matches. Final placeholder search output is saved at evidence/tests/team_placeholder_search.txt.
+- No benchmark numbers, Bronze evidence, source code, policy, or security logic changed. No commit or external action was made.

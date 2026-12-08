@@ -5,4 +5,7 @@
 - Python standard library: audit implementation and CLI.
 - PyYAML and MCP are declared/used via Sentinel Sandbox dependency chain; runtime installation was not verified.
 - AI-assisted development: OpenAI Codex (GPT-6), used to draft code and documentation; human review and testing are incomplete.
-- Team: [TEAM NAME], [MEMBER 1 NAME], [MEMBER 2 NAME].
+- Team: Hex Appeal.
+- Techfest Team ID: TM-8210B352253.
+- Members: Fardeen and Shivam; roles and contact details were not provided.
+- Institute: VIT Chennai.
