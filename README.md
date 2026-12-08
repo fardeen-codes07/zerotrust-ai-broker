@@ -37,3 +37,5 @@ Run from the project root:
     & .\broker\.venv\Scripts\python.exe dashboard/server.py --audit evidence/audit/bronze-final.jsonl
 
 The demo starts local tools and broker, runs the chosen suite, saves logs/results, and stops its child processes. See FINAL_PROJECT_STATUS.md, docs/KNOWN_LIMITATIONS.md, and docs/SUBMISSION_CHECKLIST.md.
+## Reproducing Bronze
+The Sentinel Sandbox is not included in this repository. Download it from the competition's Sentinel Sandbox link and extract it to ./sentinel-sandbox/ in the repository root. Then run the Bronze command documented above.
