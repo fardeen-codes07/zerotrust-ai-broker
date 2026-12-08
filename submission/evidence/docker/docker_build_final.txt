@@ -1,0 +1,49 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 803B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+#2 DONE 1.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 247B done
+#3 DONE 0.0s
+
+#4 [1/7] FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+#4 resolve ghcr.io/astral-sh/uv:python3.12-bookworm-slim@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.20MB 0.9s done
+#5 DONE 0.9s
+
+#6 [5/7] WORKDIR /app/broker
+#6 CACHED
+
+#7 [6/7] RUN uv sync --project /app/broker --no-dev
+#7 CACHED
+
+#8 [2/7] WORKDIR /app
+#8 CACHED
+
+#9 [3/7] COPY sentinel-sandbox /app/sentinel-sandbox
+#9 CACHED
+
+#10 [4/7] COPY broker /app/broker
+#10 CACHED
+
+#11 [7/7] RUN useradd --uid 10001 --create-home brokeruser && mkdir -p /var/log/zerotrust /app/broker/runs && chown -R brokeruser:brokeruser /var/log/zerotrust /app/broker/runs
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:dba60cbdc5615023b60a9c097320bfbf61535846656fc5b9a1dc6b97c8bd01bc done
+#12 exporting config sha256:9425ba42c51d408febf861b13bc229b572efc0d5ca2d967df477aa1301c3c958 done
+#12 exporting attestation manifest sha256:28db6f6f0e6112d9086d4e9f6046db2c9bcac5dd52c40ffe77d373442cef5bc8 0.0s done
+#12 exporting manifest list sha256:7fcba5481b13ee425fd33d88c4dd782edb282d19dacf4eaece95cee690173791 0.0s done
+#12 naming to docker.io/library/zerotrust-ai-broker:bronze done
+#12 unpacking to docker.io/library/zerotrust-ai-broker:bronze 0.0s done
+#12 DONE 0.1s
+WARNING: current commit information was not captured by the build: failed to read current commit information with git rev-parse --is-inside-work-tree

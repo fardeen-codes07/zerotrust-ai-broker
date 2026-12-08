@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZeroTrust AI · SOC Audit Review</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.45 system-ui, sans-serif; color: #1c2b40; background: #f5f7fb; }
+    body { margin: 0 auto; max-width: 1120px; padding: 2rem 1.25rem; }
+    header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+    h1 { margin: 0 0 .25rem; font-size: 1.6rem; }
+    .subtle { color: #52627a; }
+    .state { padding: .35rem .7rem; border-radius: 1rem; background: #e5f5f3; color: #17645c; font-weight: 700; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin: 1.5rem 0; }
+    .card, section { background: white; border: 1px solid #d8e0ec; border-radius: .7rem; padding: 1rem; }
+    .card strong { display: block; font-size: 1.5rem; }
+    section { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    th, td { text-align: left; padding: .65rem .5rem; border-bottom: 1px solid #e5e9f0; vertical-align: top; }
+    th { color: #52627a; font-size: .82rem; text-transform: uppercase; }
+    .decision { font-weight: 750; }
+    .BLOCK { color: #a52b2b; } .STEP_UP { color: #8a5b00; } .MONITOR { color: #145c9a; } .ALLOW { color: #18714a; }
+    .error { color: #a52b2b; }
+    @media (max-width: 650px) { .cards { grid-template-columns: repeat(2, 1fr); } header { display: block; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>ZeroTrust AI · SOC Audit Review</h1><div class="subtle">Read-only view of broker audit metadata. Arguments and tool outputs are hidden.</div></div>
+    <span id="verify" class="state">Loading audit status…</span>
+  </header>
+  <div id="summary" class="subtle" aria-live="polite"></div>
+  <div class="cards">
+    <div class="card">ALLOW<strong id="count-ALLOW">0</strong></div>
+    <div class="card">MONITOR<strong id="count-MONITOR">0</strong></div>
+    <div class="card">STEP_UP<strong id="count-STEP_UP">0</strong></div>
+    <div class="card">BLOCK<strong id="count-BLOCK">0</strong></div>
+  </div>
+  <section>
+    <h2>Recent events</h2>
+    <table><thead><tr><th>Time</th><th>Agent</th><th>Tool</th><th>Resource / class</th><th>Decision</th><th>Explanation</th><th>Signals</th></tr></thead>
+    <tbody id="events"><tr><td colspan="7">Loading…</td></tr></tbody></table>
+  </section>
+  <script>
+    const cell = (row, value, cls = "") => { const td = document.createElement("td"); td.textContent = value ?? ""; if (cls) td.className = cls; row.appendChild(td); };
+    async function refresh() {
+      const response = await fetch("/api/events", { cache: "no-store" });
+      const data = await response.json();
+      const status = document.getElementById("verify");
+      status.textContent = data.verification.ok ? "CHAIN VERIFIED" : "CHAIN CHECK FAILED";
+      status.className = data.verification.ok ? "state" : "state error";
+      document.getElementById("summary").textContent = `${data.audit_file} · ${data.verification.message}`;
+      for (const decision of ["ALLOW", "MONITOR", "STEP_UP", "BLOCK"]) document.getElementById(`count-${decision}`).textContent = data.counts[decision] ?? 0;
+      const body = document.getElementById("events"); body.replaceChildren();
+      for (const event of data.events) {
+        const row = document.createElement("tr");
+        cell(row, event.ts); cell(row, event.agent); cell(row, event.tool);
+        cell(row, `${event.resource ?? ""} · ${event.classification ?? ""}`);
+        cell(row, event.decision, `decision ${event.decision ?? ""}`);
+        cell(row, event.reason);
+        cell(row, (event.signals ?? []).filter(s => s.signal !== "none").map(s => `${s.signal} (${s.evidence_count})`).join(", "));
+        body.appendChild(row);
+      }
+      if (!data.events.length) { const row = document.createElement("tr"); cell(row, "No audit events found", "subtle"); body.appendChild(row); }
+    }
+    refresh().catch(error => { document.getElementById("verify").textContent = "AUDIT UNAVAILABLE"; document.getElementById("verify").className = "state error"; document.getElementById("summary").textContent = String(error); });
+  </script>
+</body>
+</html>

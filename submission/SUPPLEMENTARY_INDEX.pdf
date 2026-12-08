@@ -1,0 +1,107 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 2237 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 52 790 Tm
+(Supplementary Index) Tj
+/F1 11 Tf
+1 0 0 1 52 758 Tm
+(- Contract basis: CONTRACT_NOTES.md, BRONZE_DEBUG.md) Tj
+/F1 11 Tf
+1 0 0 1 52 744 Tm
+(- Design: ARCHITECTURE.md, THREAT_MODEL.md, POLICY_MODEL.md,) Tj
+/F1 11 Tf
+1 0 0 1 52 730 Tm
+(  DETECTION_METHODOLOGY.md, DECISION_ENGINE.md, AUDIT_DESIGN.md) Tj
+/F1 11 Tf
+1 0 0 1 52 716 Tm
+(- Operations: DEPLOYMENT_GUIDE.md, TESTING_GUIDE.md, KNOWN_LIMITATIONS.md) Tj
+/F1 11 Tf
+1 0 0 1 52 702 Tm
+(- Evaluation: SECURITY_EVALUATION.md, SECURITY_EVALUATION_REPORT.md; exact) Tj
+/F1 11 Tf
+1 0 0 1 52 688 Tm
+(  replay metrics in ../evidence/evaluation/bronze_final_runs_summary.json) Tj
+/F1 11 Tf
+1 0 0 1 52 674 Tm
+(- Proposal, presentation, explanation and Q&A sources:) Tj
+/F1 11 Tf
+1 0 0 1 52 660 Tm
+(  TECHNICAL_PROPOSAL.md, TEAM_PRESENTATION.md, PROJECT_EXPLANATION.md,) Tj
+/F1 11 Tf
+1 0 0 1 52 646 Tm
+(  TECHNICAL_QA_PREPARATION.md) Tj
+/F1 11 Tf
+1 0 0 1 52 632 Tm
+(- Final project status: ../FINAL_PROJECT_STATUS.md) Tj
+/F1 11 Tf
+1 0 0 1 52 618 Tm
+(- Generated PDFs under submission/: Technical Proposal, Security) Tj
+/F1 11 Tf
+1 0 0 1 52 604 Tm
+(  Evaluation Report, Team Presentation, Technical Q&A Preparation, Project) Tj
+/F1 11 Tf
+1 0 0 1 52 590 Tm
+(  Explanation, Supplementary Index. All are A4 and use at least 11 pt;) Tj
+/F1 11 Tf
+1 0 0 1 52 576 Tm
+(  page/font structure checks pass. Independent rendering and visual) Tj
+/F1 11 Tf
+1 0 0 1 52 562 Tm
+(  overflow validation are NOT TESTED because no PDF renderer is available.) Tj
+/F1 11 Tf
+1 0 0 1 52 548 Tm
+(- Diagram: ../diagrams/architecture.mmd, ../diagrams/architecture.svg,) Tj
+/F1 11 Tf
+1 0 0 1 52 534 Tm
+(  ../diagrams/architecture.png. The PNG was rendered with the in-repo) Tj
+/F1 11 Tf
+1 0 0 1 52 520 Tm
+(  Python pixel renderer; view_image visual review found no clipping after) Tj
+/F1 11 Tf
+1 0 0 1 52 506 Tm
+(  layout corrections. A read-only local audit dashboard exists and passed) Tj
+/F1 11 Tf
+1 0 0 1 52 492 Tm
+(  a loopback smoke test; no screenshot was captured.) Tj
+/F1 11 Tf
+1 0 0 1 52 478 Tm
+(- Video package is under submission/video/. Script, storyboard, voiceover,) Tj
+/F1 11 Tf
+1 0 0 1 52 464 Tm
+(  commands, SRT, and recording checklist are drafts. No recording exists.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Title (SUPPLEMENTARY INDEX) /Producer (ZeroTrust AI local Markdown PDF writer) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000002507 00000 n 
+0000002633 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+2734
+%%EOF

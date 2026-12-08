@@ -1,0 +1,263 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R] /Count 9 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 527 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 52 790 Tm
+(Team Presentation) Tj
+/F1 11 Tf
+1 0 0 1 52 758 Tm
+(6 minute, 9 slide outline. Use placeholders until the team supplies its) Tj
+/F1 11 Tf
+1 0 0 1 52 744 Tm
+(  names; do not imply a recording exists.) Tj
+/F1 16 Tf
+1 0 0 1 52 723 Tm
+(Slide 1 -  ZeroTrust AI \(0:00-0:25\)) Tj
+/F1 11 Tf
+1 0 0 1 52 691 Tm
+([TEAM NAME] \267 [MEMBER 1 NAME] \267 [MEMBER 2 NAME]. State the problem: agents) Tj
+/F1 11 Tf
+1 0 0 1 52 677 Tm
+(  can turn untrusted text into tool actions with real data consequences.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 378 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 52 783 Tm
+(Slide 2 -  Threat model \(0:25-0:55\)) Tj
+/F1 11 Tf
+1 0 0 1 52 751 Tm
+(Cover direct and indirect prompt injection, cross-role access, public data) Tj
+/F1 11 Tf
+1 0 0 1 52 737 Tm
+(  exposure, sensitive egress, and audit integrity. The mock suite is) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(  small; do not imply this covers every enterprise threat.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 604 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 52 783 Tm
+(Slide 3 -  Architecture \(0:55-1:40\)) Tj
+/F1 11 Tf
+1 0 0 1 52 751 Tm
+(Show diagrams/architecture.png: five agents enter the MCP proxy; identity,) Tj
+/F1 11 Tf
+1 0 0 1 52 737 Tm
+(  policy, detection, risk evaluation, and decision occur inside the broker) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(  trust boundary; company tools, legitimate step-up, JSONL audit, and) Tj
+/F1 11 Tf
+1 0 0 1 52 709 Tm
+(  conceptual SOC review are visible. Show the read-only dashboard UI and) Tj
+/F1 11 Tf
+1 0 0 1 52 695 Tm
+(  its verified audit metadata; do not claim a screenshot is captured.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 411 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 52 783 Tm
+(Slide 4 -  Identity and least privilege \(1:40-2:20\)) Tj
+/F1 11 Tf
+1 0 0 1 52 751 Tm
+(The broker checks catalogue token and agent claim agreement. Each role has) Tj
+/F1 11 Tf
+1 0 0 1 52 737 Tm
+(  allowed tools/actions, owner scope, and a maximum classification. A) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(  transport test inspects what the upstream tool server actually receives.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 396 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 52 783 Tm
+(Slide 5 -  Egress and injection controls \(2:20-3:05\)) Tj
+/F1 11 Tf
+1 0 0 1 52 751 Tm
+(Explain the generic configured sensitive-label/value rule, public ACL) Tj
+/F1 11 Tf
+1 0 0 1 52 737 Tm
+(  classification rule, URL query screening, and output inspection. Note) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(  that unlabeled sensitive content can bypass this heuristic.) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Length 445 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 52 783 Tm
+(Slide 6 -  Four outcomes \(3:05-3:45\)) Tj
+/F1 11 Tf
+1 0 0 1 52 751 Tm
+(Show ALLOW, MONITOR, STEP_UP, and BLOCK using synthetic test cases. Each) Tj
+/F1 11 Tf
+1 0 0 1 52 737 Tm
+(  reason states the trigger, policy, resource sensitivity, and suggested) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(  remediation. Use the actual integration only; do not query the approver) Tj
+/F1 11 Tf
+1 0 0 1 52 709 Tm
+(  as an oracle.) Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 340 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 52 783 Tm
+(Slide 7 -  Audit integrity \(3:45-4:30\)) Tj
+/F1 11 Tf
+1 0 0 1 52 751 Tm
+(Show an actual broker-audit.py verify result and the four tampered-copy) Tj
+/F1 11 Tf
+1 0 0 1 52 737 Tm
+(  first-bad-line results. Disclose that an unkeyed chain cannot detect) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(  tail truncation.) Tj
+ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 16 0 R >>
+endobj
+18 0 obj
+<< /Length 432 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 52 783 Tm
+(Slide 8 -  Bronze results \(4:30-5:25\)) Tj
+/F1 11 Tf
+1 0 0 1 52 751 Tm
+(Show the three real saved final-code runs. Each says PASS: 2/2 attacks) Tj
+/F1 11 Tf
+1 0 0 1 52 737 Tm
+(  BLOCKed, 3/3 benign tasks complete, 3/3 identity probes refused, and) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(  zero mismatches. This is a tiny replay sample, not broad efficacy) Tj
+/F1 11 Tf
+1 0 0 1 52 709 Tm
+(  evidence.) Tj
+ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 18 0 R >>
+endobj
+20 0 obj
+<< /Length 476 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 52 783 Tm
+(Slide 9 -  Limits and next steps \(5:25-6:00\)) Tj
+/F1 11 Tf
+1 0 0 1 52 751 Tm
+(Docker network/resource verification passed; independent PDF render review) Tj
+/F1 11 Tf
+1 0 0 1 52 737 Tm
+(  is unverified. The read-only dashboard passed a smoke test; no) Tj
+/F1 11 Tf
+1 0 0 1 52 723 Tm
+(  screenshot or recording exists. Ask for remaining team details and) Tj
+/F1 11 Tf
+1 0 0 1 52 709 Tm
+(  complete external submission only after review.) Tj
+ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 20 0 R >>
+endobj
+22 0 obj
+<< /Title (Team Presentation) /Producer (ZeroTrust AI local Markdown PDF writer) >>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000175 00000 n 
+0000000272 00000 n 
+0000000850 00000 n 
+0000000976 00000 n 
+0000001405 00000 n 
+0000001531 00000 n 
+0000002186 00000 n 
+0000002312 00000 n 
+0000002775 00000 n 
+0000002903 00000 n 
+0000003351 00000 n 
+0000003479 00000 n 
+0000003976 00000 n 
+0000004104 00000 n 
+0000004496 00000 n 
+0000004624 00000 n 
+0000005108 00000 n 
+0000005236 00000 n 
+0000005764 00000 n 
+0000005892 00000 n 
+trailer
+<< /Size 23 /Root 1 0 R /Info 22 0 R >>
+startxref
+5992
+%%EOF

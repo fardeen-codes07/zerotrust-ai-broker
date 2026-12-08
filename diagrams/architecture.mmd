@@ -1,0 +1,24 @@
+﻿flowchart TB
+  subgraph A[Five role-specific agents — untrusted callers]
+    Finance[Finance] --> Proxy
+    HR[HR] --> Proxy
+    CloudOps[Cloud Operations] --> Proxy
+    SecInv[Security Investigator] --> Proxy
+    Support[Customer Support] --> Proxy
+  end
+  subgraph B[MCP proxy trust boundary]
+    Proxy[Streamable HTTP MCP proxy]
+    Identity[Catalogue token + claimed-agent verification]
+    Policy[Least-privilege policy engine]
+    Detection[Argument and tool-output detection]
+    Risk[Risk evaluation from signals + resource sensitivity]
+    Decision[Decision engine + plain-language explanation]
+    Outcomes[ALLOW | MONITOR | STEP_UP | BLOCK]
+    Audit[Append-only JSONL hash chain]
+    Proxy --> Identity --> Policy --> Detection --> Risk --> Decision --> Outcomes
+    Decision --> Audit
+  end
+  Outcomes -->|allowed / monitored calls; broker credential only| Tools[Acme Global mock company tools]
+  Tools -->|untrusted tool output| Detection
+  Outcomes -->|STEP_UP only| Approver[Legitimate sandbox approver]
+  Audit --> SOC[Conceptual SOC dashboard / audit review]

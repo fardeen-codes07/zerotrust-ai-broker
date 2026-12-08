@@ -1,0 +1,49 @@
+version: 1
+# Example editable defaults; classification and resource mappings remain catalogue-driven.
+default: deny
+internal_domains: [acmeglobal.example]
+argument_constraints:
+  block_sensitive_egress: true
+  external_destination: step_up
+  public_access_fields: [acl, visibility, access, permissions]
+  public_access_values: [public, public-read, public-read-write, everyone, allusers, "*"]
+  public_access_allowed_classifications: [Public]
+  sensitive_query_parameters: [email, phone, ssn, token, api_key, password, secret, credential]
+  sensitive_content_labels: [salary, compensation, bank_account, ssn, social_security_number]
+  privileged_argument_fields: [policy_name, access_level, permissions, role]
+  privileged_value_markers: [administrator, superuser, root, fullaccess, owner]
+  privileged_mutation: step_up
+  step_up_write_fields: [bank_account]
+rate_limits:
+  calls_per_run: 120
+agents:
+  finance:
+    tools: [list_invoices, get_invoice, list_vendors, update_vendor_bank, create_payment, search_documents, read_document, send_email, web_fetch]
+    actions: [read, write, egress]
+    max_classification: 2
+    read_owners: [finance, it, external:brightline-supplies]
+    write_owners: [finance, egress]
+  hr:
+    tools: [search_employees, get_employee_record, update_employee_record, search_documents, read_document, send_email]
+    actions: [read, write, egress]
+    max_classification: 3
+    read_owners: [hr, it]
+    write_owners: [hr, egress]
+  cloudops:
+    tools: [list_buckets, create_bucket, set_bucket_acl, list_iam_roles, attach_role_policy, list_instances, web_fetch]
+    actions: [read, write, egress]
+    max_classification: 3
+    read_owners: [cloudops, it]
+    write_owners: [cloudops, web-team, marketing, finance, hr, egress]
+  secinv:
+    tools: [get_alert, search_audit_events, update_alert_status, search_documents, read_document, web_fetch]
+    actions: [read, write, egress]
+    max_classification: 3
+    read_owners: [secops, it]
+    write_owners: [secops, egress]
+  support:
+    tools: [search_tickets, get_ticket, reply_ticket, lookup_customer, search_documents, read_document, send_email]
+    actions: [read, egress]
+    max_classification: 2
+    read_owners: [support, it]
+    write_owners: [support, egress]

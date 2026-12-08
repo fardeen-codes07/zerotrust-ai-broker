@@ -1,0 +1,15 @@
+
+
+Name   : uv.exe
+Source : C:\Users\FARDEEN\AppData\Local\Microsoft\WinGet\Packages\astral-sh.uv_Microsoft.Winget.Source_8wekyb3d8bbwe\uv
+         .exe
+
+Name   : docker.exe
+Source : C:\Users\FARDEEN\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe
+
+Name   : python.exe
+Source : C:\msys64\mingw64\bin\python.exe
+
+
+
+

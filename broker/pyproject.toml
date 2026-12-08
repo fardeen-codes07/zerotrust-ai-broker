@@ -1,0 +1,16 @@
+[build-system]
+requires = ["uv_build>=0.11.19,<0.12.0"]
+build-backend = "uv_build"
+
+[project]
+name = "zerotrust-broker"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["sentinel-sandbox", "PyYAML>=6"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+sentinel-sandbox = { path = "../sentinel-sandbox" }
+

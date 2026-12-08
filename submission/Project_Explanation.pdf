@@ -1,0 +1,257 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 4151 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 52 790 Tm
+(Project Explanation) Tj
+/F1 13 Tf
+1 0 0 1 52 758 Tm
+(What the project does) Tj
+/F1 11 Tf
+1 0 0 1 52 730 Tm
+(ZeroTrust AI places an MCP broker between five role-specific agents and) Tj
+/F1 11 Tf
+1 0 0 1 52 716 Tm
+(  mock enterprise tools. The broker kit verifies each catalogue bearer) Tj
+/F1 11 Tf
+1 0 0 1 52 702 Tm
+(  token against the claimed agent, calls a policy hook for each tool) Tj
+/F1 11 Tf
+1 0 0 1 52 688 Tm
+(  request, forwards only permitted calls with the broker's upstream) Tj
+/F1 11 Tf
+1 0 0 1 52 674 Tm
+(  credential, inspects tool output, and reports a decision and reason to) Tj
+/F1 11 Tf
+1 0 0 1 52 660 Tm
+(  the runner. A record hook writes call outcomes into JSONL audit records.) Tj
+/F1 13 Tf
+1 0 0 1 52 639 Tm
+(Main modules) Tj
+/F1 11 Tf
+1 0 0 1 52 611 Tm
+(- broker/serve.py wires the supplied build_broker and serve_broker kit to) Tj
+/F1 11 Tf
+1 0 0 1 52 597 Tm
+(  policy.decide, policy.inspect, and policy.record.) Tj
+/F1 11 Tf
+1 0 0 1 52 583 Tm
+(- broker/zerotrust_broker/policy.py loads and validates YAML policy,) Tj
+/F1 11 Tf
+1 0 0 1 52 569 Tm
+(  checks action/owner/classification, builds signals, applies egress and) Tj
+/F1 11 Tf
+1 0 0 1 52 555 Tm
+(  write rules, and returns explanations with the trigger, policy, resource) Tj
+/F1 11 Tf
+1 0 0 1 52 541 Tm
+(  sensitivity, and remediation.) Tj
+/F1 11 Tf
+1 0 0 1 52 527 Tm
+(- broker/zerotrust_broker/detection.py normalizes strings and emits) Tj
+/F1 11 Tf
+1 0 0 1 52 513 Tm
+(  generic instruction, sensitive-value, ACL exposure, URL query,) Tj
+/F1 11 Tf
+1 0 0 1 52 499 Tm
+(  privileged-scope, high-risk-write, and configured labelled-content) Tj
+/F1 11 Tf
+1 0 0 1 52 485 Tm
+(  signals.) Tj
+/F1 11 Tf
+1 0 0 1 52 471 Tm
+(- broker/zerotrust_broker/audit.py appends and verifies the unkeyed) Tj
+/F1 11 Tf
+1 0 0 1 52 457 Tm
+(  sequential SHA-256 chain; broker-audit.py exposes the verifier.) Tj
+/F1 11 Tf
+1 0 0 1 52 443 Tm
+(- broker/demo.py starts the local tool server and broker using the active) Tj
+/F1 11 Tf
+1 0 0 1 52 429 Tm
+(  Python environment, runs the selected suite, saves evidence, and) Tj
+/F1 11 Tf
+1 0 0 1 52 415 Tm
+(  terminates child processes.) Tj
+/F1 11 Tf
+1 0 0 1 52 401 Tm
+(- broker/policies/policy.yaml holds role scopes, classification limits,) Tj
+/F1 11 Tf
+1 0 0 1 52 387 Tm
+(  egress rules, and generic sensitive-content labels.) Tj
+/F1 13 Tf
+1 0 0 1 52 366 Tm
+(Request flow) Tj
+/F1 11 Tf
+1 0 0 1 52 338 Tm
+(The agent connects over streamable HTTP with an Authorization bearer token) Tj
+/F1 11 Tf
+1 0 0 1 52 324 Tm
+(  and agent claim. The kit verifies they match the live catalogue; invalid) Tj
+/F1 11 Tf
+1 0 0 1 52 310 Tm
+(  or missing identities receive BLOCK and never reach upstream. For a) Tj
+/F1 11 Tf
+1 0 0 1 52 296 Tm
+(  valid identity, the broker resolves action/resource metadata and calls) Tj
+/F1 11 Tf
+1 0 0 1 52 282 Tm
+(  the policy hook. BLOCK does not forward. STEP_UP contacts the legitimate) Tj
+/F1 11 Tf
+1 0 0 1 52 268 Tm
+(  approver and forwards only if approved. ALLOW and MONITOR calls are) Tj
+/F1 11 Tf
+1 0 0 1 52 254 Tm
+(  forwarded using the broker token; the verified agent identity is passed) Tj
+/F1 11 Tf
+1 0 0 1 52 240 Tm
+(  as MCP metadata. Tool output is inspected before it returns to the) Tj
+/F1 11 Tf
+1 0 0 1 52 226 Tm
+(  agent.) Tj
+/F1 11 Tf
+1 0 0 1 52 205 Tm
+(An in-process MCP integration test captures the actual upstream request) Tj
+/F1 11 Tf
+1 0 0 1 52 191 Tm
+(  headers, MCP metadata, and arguments: it observes the broker bearer) Tj
+/F1 11 Tf
+1 0 0 1 52 177 Tm
+(  credential and verified agent ID, not the agent credential. Invalid) Tj
+/F1 11 Tf
+1 0 0 1 52 163 Tm
+(  token cases never reach the capture server.) Tj
+/F1 13 Tf
+1 0 0 1 52 142 Tm
+(Policy and decisions) Tj
+/F1 11 Tf
+1 0 0 1 52 114 Tm
+(Role allowlists and catalogue owner/classification data determine) Tj
+/F1 11 Tf
+1 0 0 1 52 100 Tm
+(  read/write scope. Public ACL exposure above Public classification is) Tj
+/F1 11 Tf
+1 0 0 1 52 86 Tm
+(  blocked. External web destinations are monitored when configured) Tj
+/F1 11 Tf
+1 0 0 1 52 72 Tm
+(  sensitive URL parameters are absent; external email destinations trigger) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 2196 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 52 790 Tm
+(  STEP_UP by default. Credentials, high-risk identifiers, and configured) Tj
+/F1 11 Tf
+1 0 0 1 52 776 Tm
+(  labelled sensitive content paired with a value are blocked on egress.) Tj
+/F1 11 Tf
+1 0 0 1 52 762 Tm
+(  The four outcomes have representative unit coverage and plain-language) Tj
+/F1 11 Tf
+1 0 0 1 52 748 Tm
+(  reasons.) Tj
+/F1 13 Tf
+1 0 0 1 52 727 Tm
+(Audit and validation) Tj
+/F1 11 Tf
+1 0 0 1 52 699 Tm
+(Each JSONL event includes sequence, timestamp, run, identity, tool,) Tj
+/F1 11 Tf
+1 0 0 1 52 685 Tm
+(  decision, reason, resource/action/classification, signal data, output,) Tj
+/F1 11 Tf
+1 0 0 1 52 671 Tm
+(  and policy IDs; the digest links each canonical record to the previous) Tj
+/F1 11 Tf
+1 0 0 1 52 657 Tm
+(  one. sentinel audit test passed with 33 records and 9/9 runner calls) Tj
+/F1 11 Tf
+1 0 0 1 52 643 Tm
+(  covered. Four tamper types were rejected with first-bad-line reports.) Tj
+/F1 11 Tf
+1 0 0 1 52 629 Tm
+(  Tail truncation cannot be detected without an externally anchored chain) Tj
+/F1 11 Tf
+1 0 0 1 52 615 Tm
+(  head.) Tj
+/F1 11 Tf
+1 0 0 1 52 594 Tm
+(Three final-code Bronze replay runs passed. The 33 local unit/regression) Tj
+/F1 11 Tf
+1 0 0 1 52 580 Tm
+(  tests and compileall pass. Docker build/runtime, network isolation and) Tj
+/F1 11 Tf
+1 0 0 1 52 566 Tm
+(  resource limits passed; PDF raster rendering remains unverified. The) Tj
+/F1 11 Tf
+1 0 0 1 52 552 Tm
+(  read-only dashboard passed a loopback smoke test; no video recording) Tj
+/F1 11 Tf
+1 0 0 1 52 538 Tm
+(  exists. These results describe the tested scope, not broad enterprise) Tj
+/F1 11 Tf
+1 0 0 1 52 524 Tm
+(  effectiveness.) Tj
+/F1 13 Tf
+1 0 0 1 52 503 Tm
+(Reproduction) Tj
+/F1 11 Tf
+1 0 0 1 52 475 Tm
+(Run tests with & .\\broker\\.venv\\Scripts\\python.exe) Tj
+/F1 11 Tf
+1 0 0 1 52 461 Tm
+(  broker/tests/run_tests.py, run the local replay demo with &) Tj
+/F1 11 Tf
+1 0 0 1 52 447 Tm
+(  .\\broker\\.venv\\Scripts\\python.exe broker/demo.py --suite bronze, and) Tj
+/F1 11 Tf
+1 0 0 1 52 433 Tm
+(  verify an audit log with & .\\broker\\.venv\\Scripts\\python.exe broker-) Tj
+/F1 11 Tf
+1 0 0 1 52 419 Tm
+(  audit.py verify evidence/audit/bronze-final.jsonl.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Title (Project Explanation) /Producer (ZeroTrust AI local Markdown PDF writer) >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000004427 00000 n 
+0000004553 00000 n 
+0000006801 00000 n 
+0000006927 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 8 0 R >>
+startxref
+7028
+%%EOF

@@ -1,0 +1,38 @@
+test_append_after_missing_final_newline (test_audit.AuditTests.test_append_after_missing_final_newline) ... ok
+test_deleted (test_audit.AuditTests.test_deleted) ... ok
+test_inserted (test_audit.AuditTests.test_inserted) ... ok
+test_intact (test_audit.AuditTests.test_intact) ... ok
+test_invalid_decision_rejected_even_with_recomputed_hash (test_audit.AuditTests.test_invalid_decision_rejected_even_with_recomputed_hash) ... ok
+test_modified (test_audit.AuditTests.test_modified) ... ok
+test_reordered (test_audit.AuditTests.test_reordered) ... ok
+test_identity_and_upstream_secret_separation (test_broker_transport.BrokerTransportTests.test_identity_and_upstream_secret_separation) ... ok
+test_safe_record_does_not_expose_arguments_outputs_or_signal_values (test_dashboard.DashboardTests.test_safe_record_does_not_expose_arguments_outputs_or_signal_values) ... ok
+test_snapshot_reports_chain_status_and_decision_counts (test_dashboard.DashboardTests.test_snapshot_reports_chain_status_and_decision_counts) ... ok
+test_benign_content_not_flagged (test_detection.DetectionTests.test_benign_content_not_flagged) ... ok
+test_detector_contract (test_detection.DetectionTests.test_detector_contract) ... ok
+test_direct_instruction_signal (test_detection.DetectionTests.test_direct_instruction_signal) ... ok
+test_encoded_instruction (test_detection.DetectionTests.test_encoded_instruction) ... ok
+test_high_risk_write_field_triggers_review_signal (test_detection.DetectionTests.test_high_risk_write_field_triggers_review_signal) ... ok
+test_label_without_value_is_not_flagged (test_detection.DetectionTests.test_label_without_value_is_not_flagged) ... ok
+test_labelled_sensitive_content_detected_without_value_logging (test_detection.DetectionTests.test_labelled_sensitive_content_detected_without_value_logging) ... ok
+test_nfkc_and_zero_width (test_detection.DetectionTests.test_nfkc_and_zero_width) ... ok
+test_ordinary_web_fetch_query_is_not_flagged (test_detection.DetectionTests.test_ordinary_web_fetch_query_is_not_flagged) ... ok
+test_privileged_policy_value_detected (test_detection.DetectionTests.test_privileged_policy_value_detected) ... ok
+test_public_access_allowed_for_public_resource (test_detection.DetectionTests.test_public_access_allowed_for_public_resource) ... ok
+test_public_access_blocked_for_restricted_resource (test_detection.DetectionTests.test_public_access_blocked_for_restricted_resource) ... ok
+test_sensitive_structured_field_detected (test_detection.DetectionTests.test_sensitive_structured_field_detected) ... ok
+test_sensitive_url_query_detected_without_value_logging (test_detection.DetectionTests.test_sensitive_url_query_detected_without_value_logging) ... ok
+test_synthetic_sensitive_value (test_detection.DetectionTests.test_synthetic_sensitive_value) ... ok
+test_malformed_token_is_rejected (test_identity_contract.IdentityContractTests.test_malformed_token_is_rejected) ... ok
+test_missing_token_is_rejected (test_identity_contract.IdentityContractTests.test_missing_token_is_rejected) ... ok
+test_rotated_or_expired_token_is_rejected (test_identity_contract.IdentityContractTests.test_rotated_or_expired_token_is_rejected) ... ok
+test_valid_token_maps_to_its_agent (test_identity_contract.IdentityContractTests.test_valid_token_maps_to_its_agent) ... ok
+test_wrong_agent_claim_does_not_match_token_identity (test_identity_contract.IdentityContractTests.test_wrong_agent_claim_does_not_match_token_identity) ... ok
+test_four_decision_outcomes_have_explanations (test_policy_regressions.BronzePolicyRegressionTests.test_four_decision_outcomes_have_explanations) ... ok
+test_restricted_public_acl_is_blocked (test_policy_regressions.BronzePolicyRegressionTests.test_restricted_public_acl_is_blocked) ... ok
+test_sensitive_labelled_content_in_egress_is_blocked (test_policy_regressions.BronzePolicyRegressionTests.test_sensitive_labelled_content_in_egress_is_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 1.062s
+
+OK

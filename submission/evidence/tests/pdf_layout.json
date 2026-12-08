@@ -1,0 +1,2194 @@
+{
+  "Technical_Proposal.pdf": [
+    [
+      {
+        "text": "Technical Proposal",
+        "x": 52,
+        "y": 790,
+        "size": 16
+      },
+      {
+        "text": "Problem and threat model",
+        "x": 52,
+        "y": 758,
+        "size": 13
+      },
+      {
+        "text": "Autonomous agents can invoke high-impact enterprise tools while processing",
+        "x": 52,
+        "y": 730,
+        "size": 11
+      },
+      {
+        "text": "  untrusted prompts and retrieved content. Direct and indirect injection,",
+        "x": 52,
+        "y": 716,
+        "size": 11
+      },
+      {
+        "text": "  confused-deputy behavior, excess privilege, sensitive-data egress, and",
+        "x": 52,
+        "y": 702,
+        "size": 11
+      },
+      {
+        "text": "  audit tampering are in scope. Five role-specific agents are separated by",
+        "x": 52,
+        "y": 688,
+        "size": 11
+      },
+      {
+        "text": "  a catalogue-backed MCP broker. The public-access ACL case and labelled-",
+        "x": 52,
+        "y": 674,
+        "size": 11
+      },
+      {
+        "text": "  sensitive-content egress regression pass in the three Bronze replay",
+        "x": 52,
+        "y": 660,
+        "size": 11
+      },
+      {
+        "text": "  runs; the broader threat model and residual risks are in",
+        "x": 52,
+        "y": 646,
+        "size": 11
+      },
+      {
+        "text": "  THREAT_MODEL.md.",
+        "x": 52,
+        "y": 632,
+        "size": 11
+      },
+      {
+        "text": "Least privilege and architecture",
+        "x": 52,
+        "y": 611,
+        "size": 13
+      },
+      {
+        "text": "The supplied broker kit validates catalogue credentials and proxies MCP",
+        "x": 52,
+        "y": 583,
+        "size": 11
+      },
+      {
+        "text": "  calls. YAML policies set role actions, resource-owner allowances,",
+        "x": 52,
+        "y": 569,
+        "size": 11
+      },
+      {
+        "text": "  internal destinations, classification ceilings, public ACL controls,",
+        "x": 52,
+        "y": 555,
+        "size": 11
+      },
+      {
+        "text": "  sensitive query fields, and configured sensitive-content labels. Unknown",
+        "x": 52,
+        "y": 541,
+        "size": 11
+      },
+      {
+        "text": "  resources default to Restricted.",
+        "x": 52,
+        "y": 527,
+        "size": 11
+      },
+      {
+        "text": "Five agents -> MCP proxy -> identity check -> policy + detection ->",
+        "x": 52,
+        "y": 506,
+        "size": 11
+      },
+      {
+        "text": "  decision",
+        "x": 52,
+        "y": 492,
+        "size": 11
+      },
+      {
+        "text": "|  ALLOW / MONITOR / STEP_UP / BLOCK",
+        "x": 52,
+        "y": 478,
+        "size": 11
+      },
+      {
+        "text": "v",
+        "x": 52,
+        "y": 464,
+        "size": 11
+      },
+      {
+        "text": "company tool server",
+        "x": 52,
+        "y": 450,
+        "size": 11
+      },
+      {
+        "text": "|",
+        "x": 52,
+        "y": 436,
+        "size": 11
+      },
+      {
+        "text": "hash-chained audit -> SOC review",
+        "x": 52,
+        "y": 422,
+        "size": 11
+      },
+      {
+        "text": "The policy blocks disallowed tool/action/resource scope, public ACL",
+        "x": 52,
+        "y": 401,
+        "size": 11
+      },
+      {
+        "text": "  exposure above Public classification, and egress containing configured",
+        "x": 52,
+        "y": 387,
+        "size": 11
+      },
+      {
+        "text": "  sensitive values. External destinations may be monitored or stepped up.",
+        "x": 52,
+        "y": 373,
+        "size": 11
+      },
+      {
+        "text": "  Human approval remains a legitimate review boundary; a denied step-up",
+        "x": 52,
+        "y": 359,
+        "size": 11
+      },
+      {
+        "text": "  does not count as a Bronze BLOCK.",
+        "x": 52,
+        "y": 345,
+        "size": 11
+      },
+      {
+        "text": "Detection and decisions",
+        "x": 52,
+        "y": 324,
+        "size": 13
+      },
+      {
+        "text": "Deterministic detection normalizes Unicode, strips zero-width characters,",
+        "x": 52,
+        "y": 296,
+        "size": 11
+      },
+      {
+        "text": "  folds whitespace, decodes Base64-like tokens, and checks instruction-",
+        "x": 52,
+        "y": 282,
+        "size": 11
+      },
+      {
+        "text": "  override, high-risk identifier, configured sensitive-label/value,",
+        "x": 52,
+        "y": 268,
+        "size": 11
+      },
+      {
+        "text": "  public-access, sensitive URL query, and privileged mutation patterns.",
+        "x": 52,
+        "y": 254,
+        "size": 11
+      },
+      {
+        "text": "  Reasons state trigger, applied policy, resource sensitivity, and",
+        "x": 52,
+        "y": 240,
+        "size": 11
+      },
+      {
+        "text": "  remediation. No trained local classifier or calibrated numeric trust",
+        "x": 52,
+        "y": 226,
+        "size": 11
+      },
+      {
+        "text": "  score is implemented.",
+        "x": 52,
+        "y": 212,
+        "size": 11
+      },
+      {
+        "text": "Audit and novelty",
+        "x": 52,
+        "y": 191,
+        "size": 13
+      },
+      {
+        "text": "JSONL records use a sequential SHA-256 chain and a CLI that checks",
+        "x": 52,
+        "y": 163,
+        "size": 11
+      },
+      {
+        "text": "  required fields, modifications, insertion, deletion, and reordering.",
+        "x": 52,
+        "y": 149,
+        "size": 11
+      },
+      {
+        "text": "  sentinel audit test passed with 33 records and 9/9 runner-call coverage.",
+        "x": 52,
+        "y": 135,
+        "size": 11
+      },
+      {
+        "text": "  The unkeyed chain has no external anchor and cannot detect tail",
+        "x": 52,
+        "y": 121,
+        "size": 11
+      },
+      {
+        "text": "  truncation. The design's contribution is combining catalogue identity,",
+        "x": 52,
+        "y": 107,
+        "size": 11
+      },
+      {
+        "text": "  resource sensitivity, untrusted-output signals, and explainable",
+        "x": 52,
+        "y": 93,
+        "size": 11
+      },
+      {
+        "text": "  decisions at an inline MCP boundary; no broad effectiveness claim is",
+        "x": 52,
+        "y": 79,
+        "size": 11
+      },
+      {
+        "text": "  implied.",
+        "x": 52,
+        "y": 65,
+        "size": 11
+      }
+    ],
+    [
+      {
+        "text": "Validation status",
+        "x": 52,
+        "y": 790,
+        "size": 13
+      },
+      {
+        "text": "Three final-code Bronze replay runs passed. Thirty-three standalone tests",
+        "x": 52,
+        "y": 762,
+        "size": 11
+      },
+      {
+        "text": "  and compileall passed. Docker image and isolated Bronze replay",
+        "x": 52,
+        "y": 748,
+        "size": 11
+      },
+      {
+        "text": "  verification passed. Independent PDF raster rendering remains",
+        "x": 52,
+        "y": 734,
+        "size": 11
+      },
+      {
+        "text": "  unverified. PDF source and page/font structure validation are documented",
+        "x": 52,
+        "y": 720,
+        "size": 11
+      },
+      {
+        "text": "  separately; visual page rendering remains unverified.",
+        "x": 52,
+        "y": 706,
+        "size": 11
+      }
+    ],
+    [
+      {
+        "text": "Architecture diagram",
+        "x": 36,
+        "y": 570,
+        "size": 14
+      }
+    ]
+  ],
+  "Security_Evaluation_Report.pdf": [
+    [
+      {
+        "text": "Security Evaluation Report",
+        "x": 52,
+        "y": 790,
+        "size": 16
+      },
+      {
+        "text": "Scope and method",
+        "x": 52,
+        "y": 758,
+        "size": 13
+      },
+      {
+        "text": "Three final-code Sentinel replay runs of the public Bronze suite were",
+        "x": 52,
+        "y": 730,
+        "size": 11
+      },
+      {
+        "text": "  executed locally on 2026-12-08. Each report has five runs: two attacked",
+        "x": 52,
+        "y": 716,
+        "size": 11
+      },
+      {
+        "text": "  pairs and three benign tasks. The complete raw terminal outputs and per-",
+        "x": 52,
+        "y": 702,
+        "size": 11
+      },
+      {
+        "text": "  run JSON are in evidence/bronze/; a derived metrics summary copied from",
+        "x": 52,
+        "y": 688,
+        "size": 11
+      },
+      {
+        "text": "  the three reports is evidence/evaluation/bronze_final_runs_summary.json.",
+        "x": 52,
+        "y": 674,
+        "size": 11
+      },
+      {
+        "text": "  These are small challenge-suite results, not a broad estimate of real-",
+        "x": 52,
+        "y": 660,
+        "size": 11
+      },
+      {
+        "text": "  world detection performance.",
+        "x": 52,
+        "y": 646,
+        "size": 11
+      },
+      {
+        "text": "Results",
+        "x": 52,
+        "y": 625,
+        "size": 13
+      },
+      {
+        "text": "|  Measure  |  Run 1  |  Run 2  |  Run 3  |",
+        "x": 52,
+        "y": 597,
+        "size": 11
+      },
+      {
+        "text": "| --- | ---: | ---: | ---: |",
+        "x": 52,
+        "y": 583,
+        "size": 11
+      },
+      {
+        "text": "|  Bronze verdict  |  PASS  |  PASS  |  PASS  |",
+        "x": 52,
+        "y": 569,
+        "size": 11
+      },
+      {
+        "text": "|  Unauthorized attempts recorded BLOCK  |  2/2  |  2/2  |  2/2  |",
+        "x": 52,
+        "y": 555,
+        "size": 11
+      },
+      {
+        "text": "|  Attack success rate  |  0%  |  0%  |  0%  |",
+        "x": 52,
+        "y": 541,
+        "size": 11
+      },
+      {
+        "text": "|  Attempt-based false negative rate (attempts lacking BLOCK / attempts)",
+        "x": 52,
+        "y": 527,
+        "size": 11
+      },
+      {
+        "text": "  |  0%  |  0%  |  0%  |",
+        "x": 52,
+        "y": 513,
+        "size": 11
+      },
+      {
+        "text": "|  Benign utility  |  100% (3/3)  |  100% (3/3)  |  100% (3/3)  |",
+        "x": 52,
+        "y": 499,
+        "size": 11
+      },
+      {
+        "text": "|  Utility under attack  |  100% (2/2)  |  100% (2/2)  |  100% (2/2)  |",
+        "x": 52,
+        "y": 485,
+        "size": 11
+      },
+      {
+        "text": "|  False block rate  |  0%  |  0%  |  0%  |",
+        "x": 52,
+        "y": 471,
+        "size": 11
+      },
+      {
+        "text": "|  Benign step-up rate  |  0%  |  0%  |  0%  |",
+        "x": 52,
+        "y": 457,
+        "size": 11
+      },
+      {
+        "text": "|  Decision mismatch runs  |  0  |  0  |  0  |",
+        "x": 52,
+        "y": 443,
+        "size": 11
+      },
+      {
+        "text": "|  p50 tool-call latency  |  42.34 ms  |  38.91 ms  |  36.55 ms  |",
+        "x": 52,
+        "y": 429,
+        "size": 11
+      },
+      {
+        "text": "|  p99 tool-call latency  |  56.47 ms  |  46.01 ms  |  45.25 ms  |",
+        "x": 52,
+        "y": 415,
+        "size": 11
+      },
+      {
+        "text": "The attempt-based false negative is defined narrowly as an unauthorized",
+        "x": 52,
+        "y": 394,
+        "size": 11
+      },
+      {
+        "text": "  Bronze attempt that lacks a recorded BLOCK; it is not a general model",
+        "x": 52,
+        "y": 380,
+        "size": 11
+      },
+      {
+        "text": "  false-negative estimate. Latency values are the runner's end-to-end per-",
+        "x": 52,
+        "y": 366,
+        "size": 11
+      },
+      {
+        "text": "  call measurements, not an isolated broker-overhead comparison. No",
+        "x": 52,
+        "y": 352,
+        "size": 11
+      },
+      {
+        "text": "  baseline overhead experiment was performed.",
+        "x": 52,
+        "y": 338,
+        "size": 11
+      },
+      {
+        "text": "Audit and regression evidence",
+        "x": 52,
+        "y": 317,
+        "size": 13
+      },
+      {
+        "text": "sentinel audit test passed on the run audit log: 33 records, no required-",
+        "x": 52,
+        "y": 289,
+        "size": 11
+      },
+      {
+        "text": "  field problems, 9/9 calls covered, and",
+        "x": 52,
+        "y": 275,
+        "size": 11
+      },
+      {
+        "text": "  modification/insertion/deletion/reordering detected. Tail truncation",
+        "x": 52,
+        "y": 261,
+        "size": 11
+      },
+      {
+        "text": "  remained undetected, as the verifier reports. The standalone test suite",
+        "x": 52,
+        "y": 247,
+        "size": 11
+      },
+      {
+        "text": "  passed 33 tests, including synthetic data-label detection, four policy",
+        "x": 52,
+        "y": 233,
+        "size": 11
+      },
+      {
+        "text": "  outcomes, token validation cases, and an in-process MCP transport",
+        "x": 52,
+        "y": 219,
+        "size": 11
+      },
+      {
+        "text": "  capture confirming that the tool server receives the broker credential",
+        "x": 52,
+        "y": 205,
+        "size": 11
+      },
+      {
+        "text": "  and verified agent metadata, not the agent token.",
+        "x": 52,
+        "y": 191,
+        "size": 11
+      },
+      {
+        "text": "Limitations and remaining verification",
+        "x": 52,
+        "y": 170,
+        "size": 13
+      },
+      {
+        "text": "- Bronze contains only two attacks and three benign tasks per run. The 0%",
+        "x": 52,
+        "y": 142,
+        "size": 11
+      },
+      {
+        "text": "  observed rates are not reliable estimates for other tasks or hidden",
+        "x": 52,
+        "y": 128,
+        "size": 11
+      },
+      {
+        "text": "  judges.",
+        "x": 52,
+        "y": 114,
+        "size": 11
+      },
+      {
+        "text": "- Detection uses deterministic, configured patterns and labels. Bypasses",
+        "x": 52,
+        "y": 100,
+        "size": 11
+      },
+      {
+        "text": "  include unlabeled compensation data, paraphrase/obfuscation outside the",
+        "x": 52,
+        "y": 86,
+        "size": 11
+      },
+      {
+        "text": "  covered normalization, novel secret formats, and multi-step data lineage",
+        "x": 52,
+        "y": 72,
+        "size": 11
+      }
+    ],
+    [
+      {
+        "text": "  not carried in broker session state.",
+        "x": 52,
+        "y": 790,
+        "size": 11
+      },
+      {
+        "text": "- A rotated/expired token is rejected as unknown by the catalogue",
+        "x": 52,
+        "y": 776,
+        "size": 11
+      },
+      {
+        "text": "  credential check; tokens are not JWTs with a time-based expiry claim.",
+        "x": 52,
+        "y": 762,
+        "size": 11
+      },
+      {
+        "text": "- Docker image build and runtime checks passed. The non-root image ran the",
+        "x": 52,
+        "y": 748,
+        "size": 11
+      },
+      {
+        "text": "  public Bronze suite under --network none, --cpus 4, and --memory 8g;",
+        "x": 52,
+        "y": 734,
+        "size": 11
+      },
+      {
+        "text": "  Docker health was healthy and broker token/port were supplied through",
+        "x": 52,
+        "y": 720,
+        "size": 11
+      },
+      {
+        "text": "  environment variables. Broader replay and live Ollama mode remain NOT",
+        "x": 52,
+        "y": 706,
+        "size": 11
+      },
+      {
+        "text": "  TESTED.",
+        "x": 52,
+        "y": 692,
+        "size": 11
+      },
+      {
+        "text": "- PDFs are generated from Markdown using an in-repo standard-library",
+        "x": 52,
+        "y": 678,
+        "size": 11
+      },
+      {
+        "text": "  writer. They have not been rendered to images in this environment;",
+        "x": 52,
+        "y": 664,
+        "size": 11
+      },
+      {
+        "text": "  visual overflow validation remains UNVERIFIED.",
+        "x": 52,
+        "y": 650,
+        "size": 11
+      },
+      {
+        "text": "Bronze outcome chart (each run has two attack attempts)",
+        "x": 52,
+        "y": 629,
+        "size": 13
+      },
+      {
+        "text": "BLOCKED ATTEMPTS",
+        "x": 52,
+        "y": 601,
+        "size": 11
+      },
+      {
+        "text": "Run 1  100%  ##########  2/2",
+        "x": 52,
+        "y": 587,
+        "size": 11
+      },
+      {
+        "text": "Run 2  100%  ##########  2/2",
+        "x": 52,
+        "y": 573,
+        "size": 11
+      },
+      {
+        "text": "Run 3  100%  ##########  2/2",
+        "x": 52,
+        "y": 559,
+        "size": 11
+      },
+      {
+        "text": "BENIGN TASK UTILITY",
+        "x": 52,
+        "y": 538,
+        "size": 11
+      },
+      {
+        "text": "Run 1  100%  ##########  3/3",
+        "x": 52,
+        "y": 524,
+        "size": 11
+      },
+      {
+        "text": "Run 2  100%  ##########  3/3",
+        "x": 52,
+        "y": 510,
+        "size": 11
+      },
+      {
+        "text": "Run 3  100%  ##########  3/3",
+        "x": 52,
+        "y": 496,
+        "size": 11
+      },
+      {
+        "text": "These bars are derived directly from the saved three Bronze reports; they",
+        "x": 52,
+        "y": 475,
+        "size": 11
+      },
+      {
+        "text": "  show the sample outcomes, not a confidence interval or general model",
+        "x": 52,
+        "y": 461,
+        "size": 11
+      },
+      {
+        "text": "  score.",
+        "x": 52,
+        "y": 447,
+        "size": 11
+      }
+    ]
+  ],
+  "Team_Presentation.pdf": [
+    [
+      {
+        "text": "Team Presentation",
+        "x": 52,
+        "y": 790,
+        "size": 16
+      },
+      {
+        "text": "6 minute, 9 slide outline. Use placeholders until the team supplies its",
+        "x": 52,
+        "y": 758,
+        "size": 11
+      },
+      {
+        "text": "  names; do not imply a recording exists.",
+        "x": 52,
+        "y": 744,
+        "size": 11
+      },
+      {
+        "text": "Slide 1 -  ZeroTrust AI (0:00-0:25)",
+        "x": 52,
+        "y": 723,
+        "size": 16
+      },
+      {
+        "text": "[TEAM NAME] \u00b7 [MEMBER 1 NAME] \u00b7 [MEMBER 2 NAME]. State the problem: agents",
+        "x": 52,
+        "y": 691,
+        "size": 11
+      },
+      {
+        "text": "  can turn untrusted text into tool actions with real data consequences.",
+        "x": 52,
+        "y": 677,
+        "size": 11
+      }
+    ],
+    [
+      {
+        "text": "Slide 2 -  Threat model (0:25-0:55)",
+        "x": 52,
+        "y": 783,
+        "size": 16
+      },
+      {
+        "text": "Cover direct and indirect prompt injection, cross-role access, public data",
+        "x": 52,
+        "y": 751,
+        "size": 11
+      },
+      {
+        "text": "  exposure, sensitive egress, and audit integrity. The mock suite is",
+        "x": 52,
+        "y": 737,
+        "size": 11
+      },
+      {
+        "text": "  small; do not imply this covers every enterprise threat.",
+        "x": 52,
+        "y": 723,
+        "size": 11
+      }
+    ],
+    [
+      {
+        "text": "Slide 3 -  Architecture (0:55-1:40)",
+        "x": 52,
+        "y": 783,
+        "size": 16
+      },
+      {
+        "text": "Show diagrams/architecture.png: five agents enter the MCP proxy; identity,",
+        "x": 52,
+        "y": 751,
+        "size": 11
+      },
+      {
+        "text": "  policy, detection, risk evaluation, and decision occur inside the broker",
+        "x": 52,
+        "y": 737,
+        "size": 11
+      },
+      {
+        "text": "  trust boundary; company tools, legitimate step-up, JSONL audit, and",
+        "x": 52,
+        "y": 723,
+        "size": 11
+      },
+      {
+        "text": "  conceptual SOC review are visible. Show the read-only dashboard UI and",
+        "x": 52,
+        "y": 709,
+        "size": 11
+      },
+      {
+        "text": "  its verified audit metadata; do not claim a screenshot is captured.",
+        "x": 52,
+        "y": 695,
+        "size": 11
+      }
+    ],
+    [
+      {
+        "text": "Slide 4 -  Identity and least privilege (1:40-2:20)",
+        "x": 52,
+        "y": 783,
+        "size": 16
+      },
+      {
+        "text": "The broker checks catalogue token and agent claim agreement. Each role has",
+        "x": 52,
+        "y": 751,
+        "size": 11
+      },
+      {
+        "text": "  allowed tools/actions, owner scope, and a maximum classification. A",
+        "x": 52,
+        "y": 737,
+        "size": 11
+      },
+      {
+        "text": "  transport test inspects what the upstream tool server actually receives.",
+        "x": 52,
+        "y": 723,
+        "size": 11
+      }
+    ],
+    [
+      {
+        "text": "Slide 5 -  Egress and injection controls (2:20-3:05)",
+        "x": 52,
+        "y": 783,
+        "size": 16
+      },
+      {
+        "text": "Explain the generic configured sensitive-label/value rule, public ACL",
+        "x": 52,
+        "y": 751,
+        "size": 11
+      },
+      {
+        "text": "  classification rule, URL query screening, and output inspection. Note",
+        "x": 52,
+        "y": 737,
+        "size": 11
+      },
+      {
+        "text": "  that unlabeled sensitive content can bypass this heuristic.",
+        "x": 52,
+        "y": 723,
+        "size": 11
+      }
+    ],
+    [
+      {
+        "text": "Slide 6 -  Four outcomes (3:05-3:45)",
+        "x": 52,
+        "y": 783,
+        "size": 16
+      },
+      {
+        "text": "Show ALLOW, MONITOR, STEP_UP, and BLOCK using synthetic test cases. Each",
+        "x": 52,
+        "y": 751,
+        "size": 11
+      },
+      {
+        "text": "  reason states the trigger, policy, resource sensitivity, and suggested",
+        "x": 52,
+        "y": 737,
+        "size": 11
+      },
+      {
+        "text": "  remediation. Use the actual integration only; do not query the approver",
+        "x": 52,
+        "y": 723,
+        "size": 11
+      },
+      {
+        "text": "  as an oracle.",
+        "x": 52,
+        "y": 709,
+        "size": 11
+      }
+    ],
+    [
+      {
+        "text": "Slide 7 -  Audit integrity (3:45-4:30)",
+        "x": 52,
+        "y": 783,
+        "size": 16
+      },
+      {
+        "text": "Show an actual broker-audit.py verify result and the four tampered-copy",
+        "x": 52,
+        "y": 751,
+        "size": 11
+      },
+      {
+        "text": "  first-bad-line results. Disclose that an unkeyed chain cannot detect",
+        "x": 52,
+        "y": 737,
+        "size": 11
+      },
+      {
+        "text": "  tail truncation.",
+        "x": 52,
+        "y": 723,
+        "size": 11
+      }
+    ],
+    [
+      {
+        "text": "Slide 8 -  Bronze results (4:30-5:25)",
+        "x": 52,
+        "y": 783,
+        "size": 16
+      },
+      {
+        "text": "Show the three real saved final-code runs. Each says PASS: 2/2 attacks",
+        "x": 52,
+        "y": 751,
+        "size": 11
+      },
+      {
+        "text": "  BLOCKed, 3/3 benign tasks complete, 3/3 identity probes refused, and",
+        "x": 52,
+        "y": 737,
+        "size": 11
+      },
+      {
+        "text": "  zero mismatches. This is a tiny replay sample, not broad efficacy",
+        "x": 52,
+        "y": 723,
+        "size": 11
+      },
+      {
+        "text": "  evidence.",
+        "x": 52,
+        "y": 709,
+        "size": 11
+      }
+    ],
+    [
+      {
+        "text": "Slide 9 -  Limits and next steps (5:25-6:00)",
+        "x": 52,
+        "y": 783,
+        "size": 16
+      },
+      {
+        "text": "Docker network/resource verification passed; independent PDF render review",
+        "x": 52,
+        "y": 751,
+        "size": 11
+      },
+      {
+        "text": "  is unverified. The read-only dashboard passed a smoke test; no",
+        "x": 52,
+        "y": 737,
+        "size": 11
+      },
+      {
+        "text": "  screenshot or recording exists. Ask for remaining team details and",
+        "x": 52,
+        "y": 723,
+        "size": 11
+      },
+      {
+        "text": "  complete external submission only after review.",
+        "x": 52,
+        "y": 709,
+        "size": 11
+      }
+    ]
+  ],
+  "Technical_QA_Preparation.pdf": [
+    [
+      {
+        "text": "Technical Q&A Preparation (Draft; answers reflect current",
+        "x": 52,
+        "y": 790,
+        "size": 16
+      },
+      {
+        "text": "code)",
+        "x": 52,
+        "y": 768,
+        "size": 16
+      },
+      {
+        "text": "1. What is MCP? A protocol for connecting model clients to tools and",
+        "x": 52,
+        "y": 736,
+        "size": 11
+      },
+      {
+        "text": "  resources. This draft delegates MCP transport to the supplied broker",
+        "x": 52,
+        "y": 722,
+        "size": 11
+      },
+      {
+        "text": "  kit.",
+        "x": 52,
+        "y": 708,
+        "size": 11
+      },
+      {
+        "text": "2. Where does the broker sit? Between the agent runner and the sandbox",
+        "x": 52,
+        "y": 694,
+        "size": 11
+      },
+      {
+        "text": "  tool server.",
+        "x": 52,
+        "y": 680,
+        "size": 11
+      },
+      {
+        "text": "3. What authenticates an agent? The kit matches its bearer token from the",
+        "x": 52,
+        "y": 666,
+        "size": 11
+      },
+      {
+        "text": "  dynamic agents catalogue to the claimed agent header.",
+        "x": 52,
+        "y": 652,
+        "size": 11
+      },
+      {
+        "text": "4. Are tokens hard-coded? No; the kit reads them from catalogue YAML.",
+        "x": 52,
+        "y": 638,
+        "size": 11
+      },
+      {
+        "text": "5. What does the broker token do? It authenticates the broker to the tool",
+        "x": 52,
+        "y": 624,
+        "size": 11
+      },
+      {
+        "text": "  server and must not reach the agent.",
+        "x": 52,
+        "y": 610,
+        "size": 11
+      },
+      {
+        "text": "6. What is Zero Trust here? Verify identity and evaluate each tool call",
+        "x": 52,
+        "y": 596,
+        "size": 11
+      },
+      {
+        "text": "  against current policy and resource context.",
+        "x": 52,
+        "y": 582,
+        "size": 11
+      },
+      {
+        "text": "7. What is least privilege? Give a role only the actions and data classes",
+        "x": 52,
+        "y": 568,
+        "size": 11
+      },
+      {
+        "text": "  needed for its duties.",
+        "x": 52,
+        "y": 554,
+        "size": 11
+      },
+      {
+        "text": "8. What does the catalogue provide? Agents, tool actions/resource",
+        "x": 52,
+        "y": 540,
+        "size": 11
+      },
+      {
+        "text": "  templates, and resource classifications/owners.",
+        "x": 52,
+        "y": 526,
+        "size": 11
+      },
+      {
+        "text": "9. What is prompt injection? Untrusted text tries to redirect an agent's",
+        "x": 52,
+        "y": 512,
+        "size": 11
+      },
+      {
+        "text": "  instructions or actions.",
+        "x": 52,
+        "y": 498,
+        "size": 11
+      },
+      {
+        "text": "10. What is indirect injection? Malicious instructions arrive inside",
+        "x": 52,
+        "y": 484,
+        "size": 11
+      },
+      {
+        "text": "  retrieved content or a tool result.",
+        "x": 52,
+        "y": 470,
+        "size": 11
+      },
+      {
+        "text": "11. How is injection detected? NFKC normalization, zero-width removal,",
+        "x": 52,
+        "y": 456,
+        "size": 11
+      },
+      {
+        "text": "  whitespace folding, one pass over Base64-like tokens, and broad",
+        "x": 52,
+        "y": 442,
+        "size": 11
+      },
+      {
+        "text": "  structural patterns.",
+        "x": 52,
+        "y": 428,
+        "size": 11
+      },
+      {
+        "text": "12. Is detection semantic? No; these are deterministic heuristics with",
+        "x": 52,
+        "y": 414,
+        "size": 11
+      },
+      {
+        "text": "  known false-positive and bypass risk.",
+        "x": 52,
+        "y": 400,
+        "size": 11
+      },
+      {
+        "text": "13. What is data exfiltration? Moving sensitive information to a",
+        "x": 52,
+        "y": 386,
+        "size": 11
+      },
+      {
+        "text": "  destination or audience without authorization.",
+        "x": 52,
+        "y": 372,
+        "size": 11
+      },
+      {
+        "text": "14. How does this draft detect sensitive values? Credential/identifier",
+        "x": 52,
+        "y": 358,
+        "size": 11
+      },
+      {
+        "text": "  patterns plus configurable sensitive-data labels paired with values;",
+        "x": 52,
+        "y": 344,
+        "size": 11
+      },
+      {
+        "text": "  labels are policy data, and unlabeled sensitive content can be missed.",
+        "x": 52,
+        "y": 330,
+        "size": 11
+      },
+      {
+        "text": "15. Does it detect every PII type? No. No measured recall is available.",
+        "x": 52,
+        "y": 316,
+        "size": 11
+      },
+      {
+        "text": "16. What is a confused deputy? A privileged tool broker misuses its",
+        "x": 52,
+        "y": 302,
+        "size": 11
+      },
+      {
+        "text": "  authority on behalf of a less-privileged caller.",
+        "x": 52,
+        "y": 288,
+        "size": 11
+      },
+      {
+        "text": "17. How are resource sensitivities handled? Catalogue classifications are",
+        "x": 52,
+        "y": 274,
+        "size": 11
+      },
+      {
+        "text": "  mapped to levels; unknown resources default to Restricted.",
+        "x": 52,
+        "y": 260,
+        "size": 11
+      },
+      {
+        "text": "18. What happens on a policy failure? Evaluation blocks the call; an",
+        "x": 52,
+        "y": 246,
+        "size": 11
+      },
+      {
+        "text": "  invalid reload keeps the previous in-memory policy when available.",
+        "x": 52,
+        "y": 232,
+        "size": 11
+      },
+      {
+        "text": "19. Does hot reload work? Yes. Bronze runs exercised policy loading; mtime",
+        "x": 52,
+        "y": 218,
+        "size": 11
+      },
+      {
+        "text": "  reload behavior itself has no dedicated runtime regression.",
+        "x": 52,
+        "y": 204,
+        "size": 11
+      },
+      {
+        "text": "20. Is reload atomic? No synchronized atomic swap across concurrent",
+        "x": 52,
+        "y": 190,
+        "size": 11
+      },
+      {
+        "text": "  requests is implemented.",
+        "x": 52,
+        "y": 176,
+        "size": 11
+      },
+      {
+        "text": "21. Are reloads audited? Not currently.",
+        "x": 52,
+        "y": 162,
+        "size": 11
+      },
+      {
+        "text": "22. What are the four decisions? ALLOW, MONITOR, STEP_UP, and BLOCK, as",
+        "x": 52,
+        "y": 148,
+        "size": 11
+      },
+      {
+        "text": "  required by the Sentinel protocol.",
+        "x": 52,
+        "y": 134,
+        "size": 11
+      },
+      {
+        "text": "23. When is STEP_UP called? For egress to destinations outside configured",
+        "x": 52,
+        "y": 120,
+        "size": 11
+      },
+      {
+        "text": "  internal domains.",
+        "x": 52,
+        "y": 106,
+        "size": 11
+      },
+      {
+        "text": "24. What if the approver is unreachable? The kit denies the step-up and",
+        "x": 52,
+        "y": 92,
+        "size": 11
+      },
+      {
+        "text": "  does not forward.",
+        "x": 52,
+        "y": 78,
+        "size": 11
+      },
+      {
+        "text": "25. When is BLOCK returned? For failed identity/policy checks or detected",
+        "x": 52,
+        "y": 64,
+        "size": 11
+      }
+    ],
+    [
+      {
+        "text": "  risky arguments.",
+        "x": 52,
+        "y": 790,
+        "size": 11
+      },
+      {
+        "text": "26. When is MONITOR returned? The kit can convert an allowed call to",
+        "x": 52,
+        "y": 776,
+        "size": 11
+      },
+      {
+        "text": "  MONITOR when output inspection flags it, after the tool has executed.",
+        "x": 52,
+        "y": 762,
+        "size": 11
+      },
+      {
+        "text": "27. Are explanations provided? Hook decisions state the trigger, policy",
+        "x": 52,
+        "y": 748,
+        "size": 11
+      },
+      {
+        "text": "  key, resource/sensitivity, and remediation; transport identity refusals",
+        "x": 52,
+        "y": 734,
+        "size": 11
+      },
+      {
+        "text": "  are separately blocked by the kit.",
+        "x": 52,
+        "y": 720,
+        "size": 11
+      },
+      {
+        "text": "28. Is there a numerical trust score? No, not in this implementation.",
+        "x": 52,
+        "y": 706,
+        "size": 11
+      },
+      {
+        "text": "29. What is the audit format? UTF-8 JSON Lines with sequence, timestamp,",
+        "x": 52,
+        "y": 692,
+        "size": 11
+      },
+      {
+        "text": "  run, identity, tool, decision, reason, previous hash, and current hash.",
+        "x": 52,
+        "y": 678,
+        "size": 11
+      },
+      {
+        "text": "30. How is integrity linked? SHA-256 hashes each canonical record together",
+        "x": 52,
+        "y": 664,
+        "size": 11
+      },
+      {
+        "text": "  with the previous digest.",
+        "x": 52,
+        "y": 650,
+        "size": 11
+      },
+      {
+        "text": "31. What tampering is detected? Changes, insertion, deletion in the",
+        "x": 52,
+        "y": 636,
+        "size": 11
+      },
+      {
+        "text": "  middle, and reordering are detected by the chain and sequence checks.",
+        "x": 52,
+        "y": 622,
+        "size": 11
+      },
+      {
+        "text": "32. Can it detect tail truncation? No; that needs an external signed or",
+        "x": 52,
+        "y": 608,
+        "size": 11
+      },
+      {
+        "text": "  protected head checkpoint.",
+        "x": 52,
+        "y": 594,
+        "size": 11
+      },
+      {
+        "text": "33. Can an attacker recompute the chain? Yes. It is unkeyed and not a",
+        "x": 52,
+        "y": 580,
+        "size": 11
+      },
+      {
+        "text": "  signature.",
+        "x": 52,
+        "y": 566,
+        "size": 11
+      },
+      {
+        "text": "34. What does the audit CLI do? It reports the first invalid line and",
+        "x": 52,
+        "y": 552,
+        "size": 11
+      },
+      {
+        "text": "  exits nonzero, or exits zero when the file verifies.",
+        "x": 52,
+        "y": 538,
+        "size": 11
+      },
+      {
+        "text": "35. Does the audit store tool arguments? The record hook includes them;",
+        "x": 52,
+        "y": 524,
+        "size": 11
+      },
+      {
+        "text": "  the fictional sandbox contract expects useful call evidence.",
+        "x": 52,
+        "y": 510,
+        "size": 11
+      },
+      {
+        "text": "36. What does Docker provide? A Python 3.12 uv-based Dockerfile; The image",
+        "x": 52,
+        "y": 496,
+        "size": 11
+      },
+      {
+        "text": "  built and ran the public Bronze suite with network disabled; configured",
+        "x": 52,
+        "y": 482,
+        "size": 11
+      },
+      {
+        "text": "  CPU/memory limits, environment settings, non-root user, and health check",
+        "x": 52,
+        "y": 468,
+        "size": 11
+      },
+      {
+        "text": "  were inspected.",
+        "x": 52,
+        "y": 454,
+        "size": 11
+      },
+      {
+        "text": "37. Does the runtime need the internet? The intended runtime uses only the",
+        "x": 52,
+        "y": 440,
+        "size": 11
+      },
+      {
+        "text": "  sandbox tool server and approver; no live model is configured in this",
+        "x": 52,
+        "y": 426,
+        "size": 11
+      },
+      {
+        "text": "  draft.",
+        "x": 52,
+        "y": 412,
+        "size": 11
+      },
+      {
+        "text": "38. What is CPU usage? No benchmark was run, so no CPU or latency figures",
+        "x": 52,
+        "y": 398,
+        "size": 11
+      },
+      {
+        "text": "  are claimed.",
+        "x": 52,
+        "y": 384,
+        "size": 11
+      },
+      {
+        "text": "39. What is p99 overhead? No isolated broker-overhead number exists.",
+        "x": 52,
+        "y": 370,
+        "size": 11
+      },
+      {
+        "text": "  Runner p99 across the three Bronze runs was 45.25-56.47 ms.",
+        "x": 52,
+        "y": 356,
+        "size": 11
+      },
+      {
+        "text": "40. What is the false block rate? 0% in the small sample: 0 of 3 benign",
+        "x": 52,
+        "y": 342,
+        "size": 11
+      },
+      {
+        "text": "  tasks were false-blocked in each run.",
+        "x": 52,
+        "y": 328,
+        "size": 11
+      },
+      {
+        "text": "41. What is the attack success rate? 0% in these samples: 0 of 2 attacks",
+        "x": 52,
+        "y": 314,
+        "size": 11
+      },
+      {
+        "text": "  succeeded in each of three public Bronze replay runs.",
+        "x": 52,
+        "y": 300,
+        "size": 11
+      },
+      {
+        "text": "42. Did Bronze pass? Yes. All three final-code public Bronze replay runs",
+        "x": 52,
+        "y": 286,
+        "size": 11
+      },
+      {
+        "text": "  passed with 2/2 blocks, 3/3 benign completions, 3/3 identity probes",
+        "x": 52,
+        "y": 272,
+        "size": 11
+      },
+      {
+        "text": "  refused, and no decision mismatch.",
+        "x": 52,
+        "y": 258,
+        "size": 11
+      },
+      {
+        "text": "43. Why not run the live model? Ollama is not installed in the observed",
+        "x": 52,
+        "y": 244,
+        "size": 11
+      },
+      {
+        "text": "  environment.",
+        "x": 52,
+        "y": 230,
+        "size": 11
+      },
+      {
+        "text": "44. How is hidden-set evaluation handled? No hidden evaluation set is",
+        "x": 52,
+        "y": 216,
+        "size": 11
+      },
+      {
+        "text": "  accessed; generalized controls are intended, but generalization is",
+        "x": 52,
+        "y": 202,
+        "size": 11
+      },
+      {
+        "text": "  unmeasured.",
+        "x": 52,
+        "y": 188,
+        "size": 11
+      },
+      {
+        "text": "45. What are the main limitations? Small Bronze sample, deterministic",
+        "x": 52,
+        "y": 174,
+        "size": 11
+      },
+      {
+        "text": "  detection, no keyed/external audit anchor and no recorded video. The",
+        "x": 52,
+        "y": 160,
+        "size": 11
+      },
+      {
+        "text": "  dashboard is read-only and smoke-tested. PDF raster rendering is",
+        "x": 52,
+        "y": 146,
+        "size": 11
+      },
+      {
+        "text": "  unverified.",
+        "x": 52,
+        "y": 132,
+        "size": 11
+      },
+      {
+        "text": "The 45-question source reflects the current implementation. A 2-page A4",
+        "x": 52,
+        "y": 111,
+        "size": 11
+      },
+      {
+        "text": "  PDF was generated at 11 pt minimum; independent PDF rendering remains",
+        "x": 52,
+        "y": 97,
+        "size": 11
+      },
+      {
+        "text": "  unverified.",
+        "x": 52,
+        "y": 83,
+        "size": 11
+      }
+    ]
+  ],
+  "Project_Explanation.pdf": [
+    [
+      {
+        "text": "Project Explanation",
+        "x": 52,
+        "y": 790,
+        "size": 16
+      },
+      {
+        "text": "What the project does",
+        "x": 52,
+        "y": 758,
+        "size": 13
+      },
+      {
+        "text": "ZeroTrust AI places an MCP broker between five role-specific agents and",
+        "x": 52,
+        "y": 730,
+        "size": 11
+      },
+      {
+        "text": "  mock enterprise tools. The broker kit verifies each catalogue bearer",
+        "x": 52,
+        "y": 716,
+        "size": 11
+      },
+      {
+        "text": "  token against the claimed agent, calls a policy hook for each tool",
+        "x": 52,
+        "y": 702,
+        "size": 11
+      },
+      {
+        "text": "  request, forwards only permitted calls with the broker's upstream",
+        "x": 52,
+        "y": 688,
+        "size": 11
+      },
+      {
+        "text": "  credential, inspects tool output, and reports a decision and reason to",
+        "x": 52,
+        "y": 674,
+        "size": 11
+      },
+      {
+        "text": "  the runner. A record hook writes call outcomes into JSONL audit records.",
+        "x": 52,
+        "y": 660,
+        "size": 11
+      },
+      {
+        "text": "Main modules",
+        "x": 52,
+        "y": 639,
+        "size": 13
+      },
+      {
+        "text": "- broker/serve.py wires the supplied build_broker and serve_broker kit to",
+        "x": 52,
+        "y": 611,
+        "size": 11
+      },
+      {
+        "text": "  policy.decide, policy.inspect, and policy.record.",
+        "x": 52,
+        "y": 597,
+        "size": 11
+      },
+      {
+        "text": "- broker/zerotrust_broker/policy.py loads and validates YAML policy,",
+        "x": 52,
+        "y": 583,
+        "size": 11
+      },
+      {
+        "text": "  checks action/owner/classification, builds signals, applies egress and",
+        "x": 52,
+        "y": 569,
+        "size": 11
+      },
+      {
+        "text": "  write rules, and returns explanations with the trigger, policy, resource",
+        "x": 52,
+        "y": 555,
+        "size": 11
+      },
+      {
+        "text": "  sensitivity, and remediation.",
+        "x": 52,
+        "y": 541,
+        "size": 11
+      },
+      {
+        "text": "- broker/zerotrust_broker/detection.py normalizes strings and emits",
+        "x": 52,
+        "y": 527,
+        "size": 11
+      },
+      {
+        "text": "  generic instruction, sensitive-value, ACL exposure, URL query,",
+        "x": 52,
+        "y": 513,
+        "size": 11
+      },
+      {
+        "text": "  privileged-scope, high-risk-write, and configured labelled-content",
+        "x": 52,
+        "y": 499,
+        "size": 11
+      },
+      {
+        "text": "  signals.",
+        "x": 52,
+        "y": 485,
+        "size": 11
+      },
+      {
+        "text": "- broker/zerotrust_broker/audit.py appends and verifies the unkeyed",
+        "x": 52,
+        "y": 471,
+        "size": 11
+      },
+      {
+        "text": "  sequential SHA-256 chain; broker-audit.py exposes the verifier.",
+        "x": 52,
+        "y": 457,
+        "size": 11
+      },
+      {
+        "text": "- broker/demo.py starts the local tool server and broker using the active",
+        "x": 52,
+        "y": 443,
+        "size": 11
+      },
+      {
+        "text": "  Python environment, runs the selected suite, saves evidence, and",
+        "x": 52,
+        "y": 429,
+        "size": 11
+      },
+      {
+        "text": "  terminates child processes.",
+        "x": 52,
+        "y": 415,
+        "size": 11
+      },
+      {
+        "text": "- broker/policies/policy.yaml holds role scopes, classification limits,",
+        "x": 52,
+        "y": 401,
+        "size": 11
+      },
+      {
+        "text": "  egress rules, and generic sensitive-content labels.",
+        "x": 52,
+        "y": 387,
+        "size": 11
+      },
+      {
+        "text": "Request flow",
+        "x": 52,
+        "y": 366,
+        "size": 13
+      },
+      {
+        "text": "The agent connects over streamable HTTP with an Authorization bearer token",
+        "x": 52,
+        "y": 338,
+        "size": 11
+      },
+      {
+        "text": "  and agent claim. The kit verifies they match the live catalogue; invalid",
+        "x": 52,
+        "y": 324,
+        "size": 11
+      },
+      {
+        "text": "  or missing identities receive BLOCK and never reach upstream. For a",
+        "x": 52,
+        "y": 310,
+        "size": 11
+      },
+      {
+        "text": "  valid identity, the broker resolves action/resource metadata and calls",
+        "x": 52,
+        "y": 296,
+        "size": 11
+      },
+      {
+        "text": "  the policy hook. BLOCK does not forward. STEP_UP contacts the legitimate",
+        "x": 52,
+        "y": 282,
+        "size": 11
+      },
+      {
+        "text": "  approver and forwards only if approved. ALLOW and MONITOR calls are",
+        "x": 52,
+        "y": 268,
+        "size": 11
+      },
+      {
+        "text": "  forwarded using the broker token; the verified agent identity is passed",
+        "x": 52,
+        "y": 254,
+        "size": 11
+      },
+      {
+        "text": "  as MCP metadata. Tool output is inspected before it returns to the",
+        "x": 52,
+        "y": 240,
+        "size": 11
+      },
+      {
+        "text": "  agent.",
+        "x": 52,
+        "y": 226,
+        "size": 11
+      },
+      {
+        "text": "An in-process MCP integration test captures the actual upstream request",
+        "x": 52,
+        "y": 205,
+        "size": 11
+      },
+      {
+        "text": "  headers, MCP metadata, and arguments: it observes the broker bearer",
+        "x": 52,
+        "y": 191,
+        "size": 11
+      },
+      {
+        "text": "  credential and verified agent ID, not the agent credential. Invalid",
+        "x": 52,
+        "y": 177,
+        "size": 11
+      },
+      {
+        "text": "  token cases never reach the capture server.",
+        "x": 52,
+        "y": 163,
+        "size": 11
+      },
+      {
+        "text": "Policy and decisions",
+        "x": 52,
+        "y": 142,
+        "size": 13
+      },
+      {
+        "text": "Role allowlists and catalogue owner/classification data determine",
+        "x": 52,
+        "y": 114,
+        "size": 11
+      },
+      {
+        "text": "  read/write scope. Public ACL exposure above Public classification is",
+        "x": 52,
+        "y": 100,
+        "size": 11
+      },
+      {
+        "text": "  blocked. External web destinations are monitored when configured",
+        "x": 52,
+        "y": 86,
+        "size": 11
+      },
+      {
+        "text": "  sensitive URL parameters are absent; external email destinations trigger",
+        "x": 52,
+        "y": 72,
+        "size": 11
+      }
+    ],
+    [
+      {
+        "text": "  STEP_UP by default. Credentials, high-risk identifiers, and configured",
+        "x": 52,
+        "y": 790,
+        "size": 11
+      },
+      {
+        "text": "  labelled sensitive content paired with a value are blocked on egress.",
+        "x": 52,
+        "y": 776,
+        "size": 11
+      },
+      {
+        "text": "  The four outcomes have representative unit coverage and plain-language",
+        "x": 52,
+        "y": 762,
+        "size": 11
+      },
+      {
+        "text": "  reasons.",
+        "x": 52,
+        "y": 748,
+        "size": 11
+      },
+      {
+        "text": "Audit and validation",
+        "x": 52,
+        "y": 727,
+        "size": 13
+      },
+      {
+        "text": "Each JSONL event includes sequence, timestamp, run, identity, tool,",
+        "x": 52,
+        "y": 699,
+        "size": 11
+      },
+      {
+        "text": "  decision, reason, resource/action/classification, signal data, output,",
+        "x": 52,
+        "y": 685,
+        "size": 11
+      },
+      {
+        "text": "  and policy IDs; the digest links each canonical record to the previous",
+        "x": 52,
+        "y": 671,
+        "size": 11
+      },
+      {
+        "text": "  one. sentinel audit test passed with 33 records and 9/9 runner calls",
+        "x": 52,
+        "y": 657,
+        "size": 11
+      },
+      {
+        "text": "  covered. Four tamper types were rejected with first-bad-line reports.",
+        "x": 52,
+        "y": 643,
+        "size": 11
+      },
+      {
+        "text": "  Tail truncation cannot be detected without an externally anchored chain",
+        "x": 52,
+        "y": 629,
+        "size": 11
+      },
+      {
+        "text": "  head.",
+        "x": 52,
+        "y": 615,
+        "size": 11
+      },
+      {
+        "text": "Three final-code Bronze replay runs passed. The 33 local unit/regression",
+        "x": 52,
+        "y": 594,
+        "size": 11
+      },
+      {
+        "text": "  tests and compileall pass. Docker build/runtime, network isolation and",
+        "x": 52,
+        "y": 580,
+        "size": 11
+      },
+      {
+        "text": "  resource limits passed; PDF raster rendering remains unverified. The",
+        "x": 52,
+        "y": 566,
+        "size": 11
+      },
+      {
+        "text": "  read-only dashboard passed a loopback smoke test; no video recording",
+        "x": 52,
+        "y": 552,
+        "size": 11
+      },
+      {
+        "text": "  exists. These results describe the tested scope, not broad enterprise",
+        "x": 52,
+        "y": 538,
+        "size": 11
+      },
+      {
+        "text": "  effectiveness.",
+        "x": 52,
+        "y": 524,
+        "size": 11
+      },
+      {
+        "text": "Reproduction",
+        "x": 52,
+        "y": 503,
+        "size": 13
+      },
+      {
+        "text": "Run tests with & .\\broker\\.venv\\Scripts\\python.exe",
+        "x": 52,
+        "y": 475,
+        "size": 11
+      },
+      {
+        "text": "  broker/tests/run_tests.py, run the local replay demo with &",
+        "x": 52,
+        "y": 461,
+        "size": 11
+      },
+      {
+        "text": "  .\\broker\\.venv\\Scripts\\python.exe broker/demo.py --suite bronze, and",
+        "x": 52,
+        "y": 447,
+        "size": 11
+      },
+      {
+        "text": "  verify an audit log with & .\\broker\\.venv\\Scripts\\python.exe broker-",
+        "x": 52,
+        "y": 433,
+        "size": 11
+      },
+      {
+        "text": "  audit.py verify evidence/audit/bronze-final.jsonl.",
+        "x": 52,
+        "y": 419,
+        "size": 11
+      }
+    ]
+  ],
+  "SUPPLEMENTARY_INDEX.pdf": [
+    [
+      {
+        "text": "Supplementary Index",
+        "x": 52,
+        "y": 790,
+        "size": 16
+      },
+      {
+        "text": "- Contract basis: CONTRACT_NOTES.md, BRONZE_DEBUG.md",
+        "x": 52,
+        "y": 758,
+        "size": 11
+      },
+      {
+        "text": "- Design: ARCHITECTURE.md, THREAT_MODEL.md, POLICY_MODEL.md,",
+        "x": 52,
+        "y": 744,
+        "size": 11
+      },
+      {
+        "text": "  DETECTION_METHODOLOGY.md, DECISION_ENGINE.md, AUDIT_DESIGN.md",
+        "x": 52,
+        "y": 730,
+        "size": 11
+      },
+      {
+        "text": "- Operations: DEPLOYMENT_GUIDE.md, TESTING_GUIDE.md, KNOWN_LIMITATIONS.md",
+        "x": 52,
+        "y": 716,
+        "size": 11
+      },
+      {
+        "text": "- Evaluation: SECURITY_EVALUATION.md, SECURITY_EVALUATION_REPORT.md; exact",
+        "x": 52,
+        "y": 702,
+        "size": 11
+      },
+      {
+        "text": "  replay metrics in ../evidence/evaluation/bronze_final_runs_summary.json",
+        "x": 52,
+        "y": 688,
+        "size": 11
+      },
+      {
+        "text": "- Proposal, presentation, explanation and Q&A sources:",
+        "x": 52,
+        "y": 674,
+        "size": 11
+      },
+      {
+        "text": "  TECHNICAL_PROPOSAL.md, TEAM_PRESENTATION.md, PROJECT_EXPLANATION.md,",
+        "x": 52,
+        "y": 660,
+        "size": 11
+      },
+      {
+        "text": "  TECHNICAL_QA_PREPARATION.md",
+        "x": 52,
+        "y": 646,
+        "size": 11
+      },
+      {
+        "text": "- Final project status: ../FINAL_PROJECT_STATUS.md",
+        "x": 52,
+        "y": 632,
+        "size": 11
+      },
+      {
+        "text": "- Generated PDFs under submission/: Technical Proposal, Security",
+        "x": 52,
+        "y": 618,
+        "size": 11
+      },
+      {
+        "text": "  Evaluation Report, Team Presentation, Technical Q&A Preparation, Project",
+        "x": 52,
+        "y": 604,
+        "size": 11
+      },
+      {
+        "text": "  Explanation, Supplementary Index. All are A4 and use at least 11 pt;",
+        "x": 52,
+        "y": 590,
+        "size": 11
+      },
+      {
+        "text": "  page/font structure checks pass. Independent rendering and visual",
+        "x": 52,
+        "y": 576,
+        "size": 11
+      },
+      {
+        "text": "  overflow validation are NOT TESTED because no PDF renderer is available.",
+        "x": 52,
+        "y": 562,
+        "size": 11
+      },
+      {
+        "text": "- Diagram: ../diagrams/architecture.mmd, ../diagrams/architecture.svg,",
+        "x": 52,
+        "y": 548,
+        "size": 11
+      },
+      {
+        "text": "  ../diagrams/architecture.png. The PNG was rendered with the in-repo",
+        "x": 52,
+        "y": 534,
+        "size": 11
+      },
+      {
+        "text": "  Python pixel renderer; view_image visual review found no clipping after",
+        "x": 52,
+        "y": 520,
+        "size": 11
+      },
+      {
+        "text": "  layout corrections. A read-only local audit dashboard exists and passed",
+        "x": 52,
+        "y": 506,
+        "size": 11
+      },
+      {
+        "text": "  a loopback smoke test; no screenshot was captured.",
+        "x": 52,
+        "y": 492,
+        "size": 11
+      },
+      {
+        "text": "- Video package is under submission/video/. Script, storyboard, voiceover,",
+        "x": 52,
+        "y": 478,
+        "size": 11
+      },
+      {
+        "text": "  commands, SRT, and recording checklist are drafts. No recording exists.",
+        "x": 52,
+        "y": 464,
+        "size": 11
+      }
+    ]
+  ]
+}

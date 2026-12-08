@@ -1,0 +1,12 @@
+COMMAND: uv --version
+Invoke-Expression : Program 'uv.exe' failed to run: Access is deniedAt line:1 char:1
++ uv --version
++ ~~~~~~~~~~~~.
+At line:2 char:528
++ ... .Name).txt"; try { $result = Invoke-Expression $item.Cmd 2>&1; $resul ...
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [Invoke-Expression], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed,Microsoft.PowerShell.Commands.InvokeExpressionCommand
+ 
+
+EXITCODE: unavailable

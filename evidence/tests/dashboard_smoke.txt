@@ -1,0 +1,3 @@
+﻿GET / status=200
+GET /api/events audit_verified=True, events=33
+Raw arguments/output/evidence fields exposed=False

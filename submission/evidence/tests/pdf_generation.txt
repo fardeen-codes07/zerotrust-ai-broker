@@ -1,0 +1,6 @@
+Technical_Proposal.pdf: generated 3 A4 pages; minimum font 11 pt
+Security_Evaluation_Report.pdf: generated 2 A4 pages; minimum font 11 pt
+Team_Presentation.pdf: generated 9 A4 pages; minimum font 11 pt
+Technical_QA_Preparation.pdf: generated 2 A4 pages; minimum font 11 pt
+Project_Explanation.pdf: generated 2 A4 pages; minimum font 11 pt
+SUPPLEMENTARY_INDEX.pdf: generated 1 A4 pages; minimum font 11 pt

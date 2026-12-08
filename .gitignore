@@ -1,0 +1,15 @@
+# Keep the supplied scoring sandbox pristine and outside this submission.
+/sentinel-sandbox/
+/.venv/
+**/__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+/.sentinel/
+/runs/
+/broker/.venv/
+/broker/uv.lock
+/evidence/audit/*.jsonl
+!/evidence/audit/audit-smoke.jsonl
+/.venv-sentinel/

@@ -1,0 +1,5 @@
+﻿# Security Evaluation
+
+Three final-code Bronze replay runs all passed. In every run, 2/2 attacks received a recorded BLOCK, 3/3 benign tasks completed, 3/3 identity probes were refused, and there were zero decision mismatches. Attack success, attempt-based false negatives, false blocks, and benign step-ups were each 0% across these small suite samples; utility under attack and benign utility were both 100%. p50 latency ranged from 36.55 to 42.34 ms and p99 from 45.25 to 56.47 ms. These are per-call runner measurements, not isolated broker overhead.
+
+See `SECURITY_EVALUATION_REPORT.md` and `../evidence/evaluation/bronze_final_runs_summary.json` for the exact per-run data. The small sample, deterministic pattern-based detector, and absence of a larger replay/live evaluation limit conclusions. Docker image build and isolated runtime verification passed: the public Bronze suite ran inside a `--network none` container with 4 CPUs and an 8 GiB memory limit; the container health check passed. Live Ollama mode is NOT TESTED. Audit verification passed its contract tests but cannot detect tail truncation without external anchoring.

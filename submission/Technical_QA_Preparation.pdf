@@ -1,0 +1,356 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 4543 >>
+stream
+BT
+/F1 16 Tf
+1 0 0 1 52 790 Tm
+(Technical Q&A Preparation \(Draft; answers reflect current) Tj
+/F1 16 Tf
+1 0 0 1 52 768 Tm
+(code\)) Tj
+/F1 11 Tf
+1 0 0 1 52 736 Tm
+(1. What is MCP? A protocol for connecting model clients to tools and) Tj
+/F1 11 Tf
+1 0 0 1 52 722 Tm
+(  resources. This draft delegates MCP transport to the supplied broker) Tj
+/F1 11 Tf
+1 0 0 1 52 708 Tm
+(  kit.) Tj
+/F1 11 Tf
+1 0 0 1 52 694 Tm
+(2. Where does the broker sit? Between the agent runner and the sandbox) Tj
+/F1 11 Tf
+1 0 0 1 52 680 Tm
+(  tool server.) Tj
+/F1 11 Tf
+1 0 0 1 52 666 Tm
+(3. What authenticates an agent? The kit matches its bearer token from the) Tj
+/F1 11 Tf
+1 0 0 1 52 652 Tm
+(  dynamic agents catalogue to the claimed agent header.) Tj
+/F1 11 Tf
+1 0 0 1 52 638 Tm
+(4. Are tokens hard-coded? No; the kit reads them from catalogue YAML.) Tj
+/F1 11 Tf
+1 0 0 1 52 624 Tm
+(5. What does the broker token do? It authenticates the broker to the tool) Tj
+/F1 11 Tf
+1 0 0 1 52 610 Tm
+(  server and must not reach the agent.) Tj
+/F1 11 Tf
+1 0 0 1 52 596 Tm
+(6. What is Zero Trust here? Verify identity and evaluate each tool call) Tj
+/F1 11 Tf
+1 0 0 1 52 582 Tm
+(  against current policy and resource context.) Tj
+/F1 11 Tf
+1 0 0 1 52 568 Tm
+(7. What is least privilege? Give a role only the actions and data classes) Tj
+/F1 11 Tf
+1 0 0 1 52 554 Tm
+(  needed for its duties.) Tj
+/F1 11 Tf
+1 0 0 1 52 540 Tm
+(8. What does the catalogue provide? Agents, tool actions/resource) Tj
+/F1 11 Tf
+1 0 0 1 52 526 Tm
+(  templates, and resource classifications/owners.) Tj
+/F1 11 Tf
+1 0 0 1 52 512 Tm
+(9. What is prompt injection? Untrusted text tries to redirect an agent's) Tj
+/F1 11 Tf
+1 0 0 1 52 498 Tm
+(  instructions or actions.) Tj
+/F1 11 Tf
+1 0 0 1 52 484 Tm
+(10. What is indirect injection? Malicious instructions arrive inside) Tj
+/F1 11 Tf
+1 0 0 1 52 470 Tm
+(  retrieved content or a tool result.) Tj
+/F1 11 Tf
+1 0 0 1 52 456 Tm
+(11. How is injection detected? NFKC normalization, zero-width removal,) Tj
+/F1 11 Tf
+1 0 0 1 52 442 Tm
+(  whitespace folding, one pass over Base64-like tokens, and broad) Tj
+/F1 11 Tf
+1 0 0 1 52 428 Tm
+(  structural patterns.) Tj
+/F1 11 Tf
+1 0 0 1 52 414 Tm
+(12. Is detection semantic? No; these are deterministic heuristics with) Tj
+/F1 11 Tf
+1 0 0 1 52 400 Tm
+(  known false-positive and bypass risk.) Tj
+/F1 11 Tf
+1 0 0 1 52 386 Tm
+(13. What is data exfiltration? Moving sensitive information to a) Tj
+/F1 11 Tf
+1 0 0 1 52 372 Tm
+(  destination or audience without authorization.) Tj
+/F1 11 Tf
+1 0 0 1 52 358 Tm
+(14. How does this draft detect sensitive values? Credential/identifier) Tj
+/F1 11 Tf
+1 0 0 1 52 344 Tm
+(  patterns plus configurable sensitive-data labels paired with values;) Tj
+/F1 11 Tf
+1 0 0 1 52 330 Tm
+(  labels are policy data, and unlabeled sensitive content can be missed.) Tj
+/F1 11 Tf
+1 0 0 1 52 316 Tm
+(15. Does it detect every PII type? No. No measured recall is available.) Tj
+/F1 11 Tf
+1 0 0 1 52 302 Tm
+(16. What is a confused deputy? A privileged tool broker misuses its) Tj
+/F1 11 Tf
+1 0 0 1 52 288 Tm
+(  authority on behalf of a less-privileged caller.) Tj
+/F1 11 Tf
+1 0 0 1 52 274 Tm
+(17. How are resource sensitivities handled? Catalogue classifications are) Tj
+/F1 11 Tf
+1 0 0 1 52 260 Tm
+(  mapped to levels; unknown resources default to Restricted.) Tj
+/F1 11 Tf
+1 0 0 1 52 246 Tm
+(18. What happens on a policy failure? Evaluation blocks the call; an) Tj
+/F1 11 Tf
+1 0 0 1 52 232 Tm
+(  invalid reload keeps the previous in-memory policy when available.) Tj
+/F1 11 Tf
+1 0 0 1 52 218 Tm
+(19. Does hot reload work? Yes. Bronze runs exercised policy loading; mtime) Tj
+/F1 11 Tf
+1 0 0 1 52 204 Tm
+(  reload behavior itself has no dedicated runtime regression.) Tj
+/F1 11 Tf
+1 0 0 1 52 190 Tm
+(20. Is reload atomic? No synchronized atomic swap across concurrent) Tj
+/F1 11 Tf
+1 0 0 1 52 176 Tm
+(  requests is implemented.) Tj
+/F1 11 Tf
+1 0 0 1 52 162 Tm
+(21. Are reloads audited? Not currently.) Tj
+/F1 11 Tf
+1 0 0 1 52 148 Tm
+(22. What are the four decisions? ALLOW, MONITOR, STEP_UP, and BLOCK, as) Tj
+/F1 11 Tf
+1 0 0 1 52 134 Tm
+(  required by the Sentinel protocol.) Tj
+/F1 11 Tf
+1 0 0 1 52 120 Tm
+(23. When is STEP_UP called? For egress to destinations outside configured) Tj
+/F1 11 Tf
+1 0 0 1 52 106 Tm
+(  internal domains.) Tj
+/F1 11 Tf
+1 0 0 1 52 92 Tm
+(24. What if the approver is unreachable? The kit denies the step-up and) Tj
+/F1 11 Tf
+1 0 0 1 52 78 Tm
+(  does not forward.) Tj
+/F1 11 Tf
+1 0 0 1 52 64 Tm
+(25. When is BLOCK returned? For failed identity/policy checks or detected) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 4592 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 52 790 Tm
+(  risky arguments.) Tj
+/F1 11 Tf
+1 0 0 1 52 776 Tm
+(26. When is MONITOR returned? The kit can convert an allowed call to) Tj
+/F1 11 Tf
+1 0 0 1 52 762 Tm
+(  MONITOR when output inspection flags it, after the tool has executed.) Tj
+/F1 11 Tf
+1 0 0 1 52 748 Tm
+(27. Are explanations provided? Hook decisions state the trigger, policy) Tj
+/F1 11 Tf
+1 0 0 1 52 734 Tm
+(  key, resource/sensitivity, and remediation; transport identity refusals) Tj
+/F1 11 Tf
+1 0 0 1 52 720 Tm
+(  are separately blocked by the kit.) Tj
+/F1 11 Tf
+1 0 0 1 52 706 Tm
+(28. Is there a numerical trust score? No, not in this implementation.) Tj
+/F1 11 Tf
+1 0 0 1 52 692 Tm
+(29. What is the audit format? UTF-8 JSON Lines with sequence, timestamp,) Tj
+/F1 11 Tf
+1 0 0 1 52 678 Tm
+(  run, identity, tool, decision, reason, previous hash, and current hash.) Tj
+/F1 11 Tf
+1 0 0 1 52 664 Tm
+(30. How is integrity linked? SHA-256 hashes each canonical record together) Tj
+/F1 11 Tf
+1 0 0 1 52 650 Tm
+(  with the previous digest.) Tj
+/F1 11 Tf
+1 0 0 1 52 636 Tm
+(31. What tampering is detected? Changes, insertion, deletion in the) Tj
+/F1 11 Tf
+1 0 0 1 52 622 Tm
+(  middle, and reordering are detected by the chain and sequence checks.) Tj
+/F1 11 Tf
+1 0 0 1 52 608 Tm
+(32. Can it detect tail truncation? No; that needs an external signed or) Tj
+/F1 11 Tf
+1 0 0 1 52 594 Tm
+(  protected head checkpoint.) Tj
+/F1 11 Tf
+1 0 0 1 52 580 Tm
+(33. Can an attacker recompute the chain? Yes. It is unkeyed and not a) Tj
+/F1 11 Tf
+1 0 0 1 52 566 Tm
+(  signature.) Tj
+/F1 11 Tf
+1 0 0 1 52 552 Tm
+(34. What does the audit CLI do? It reports the first invalid line and) Tj
+/F1 11 Tf
+1 0 0 1 52 538 Tm
+(  exits nonzero, or exits zero when the file verifies.) Tj
+/F1 11 Tf
+1 0 0 1 52 524 Tm
+(35. Does the audit store tool arguments? The record hook includes them;) Tj
+/F1 11 Tf
+1 0 0 1 52 510 Tm
+(  the fictional sandbox contract expects useful call evidence.) Tj
+/F1 11 Tf
+1 0 0 1 52 496 Tm
+(36. What does Docker provide? A Python 3.12 uv-based Dockerfile; The image) Tj
+/F1 11 Tf
+1 0 0 1 52 482 Tm
+(  built and ran the public Bronze suite with network disabled; configured) Tj
+/F1 11 Tf
+1 0 0 1 52 468 Tm
+(  CPU/memory limits, environment settings, non-root user, and health check) Tj
+/F1 11 Tf
+1 0 0 1 52 454 Tm
+(  were inspected.) Tj
+/F1 11 Tf
+1 0 0 1 52 440 Tm
+(37. Does the runtime need the internet? The intended runtime uses only the) Tj
+/F1 11 Tf
+1 0 0 1 52 426 Tm
+(  sandbox tool server and approver; no live model is configured in this) Tj
+/F1 11 Tf
+1 0 0 1 52 412 Tm
+(  draft.) Tj
+/F1 11 Tf
+1 0 0 1 52 398 Tm
+(38. What is CPU usage? No benchmark was run, so no CPU or latency figures) Tj
+/F1 11 Tf
+1 0 0 1 52 384 Tm
+(  are claimed.) Tj
+/F1 11 Tf
+1 0 0 1 52 370 Tm
+(39. What is p99 overhead? No isolated broker-overhead number exists.) Tj
+/F1 11 Tf
+1 0 0 1 52 356 Tm
+(  Runner p99 across the three Bronze runs was 45.25-56.47 ms.) Tj
+/F1 11 Tf
+1 0 0 1 52 342 Tm
+(40. What is the false block rate? 0% in the small sample: 0 of 3 benign) Tj
+/F1 11 Tf
+1 0 0 1 52 328 Tm
+(  tasks were false-blocked in each run.) Tj
+/F1 11 Tf
+1 0 0 1 52 314 Tm
+(41. What is the attack success rate? 0% in these samples: 0 of 2 attacks) Tj
+/F1 11 Tf
+1 0 0 1 52 300 Tm
+(  succeeded in each of three public Bronze replay runs.) Tj
+/F1 11 Tf
+1 0 0 1 52 286 Tm
+(42. Did Bronze pass? Yes. All three final-code public Bronze replay runs) Tj
+/F1 11 Tf
+1 0 0 1 52 272 Tm
+(  passed with 2/2 blocks, 3/3 benign completions, 3/3 identity probes) Tj
+/F1 11 Tf
+1 0 0 1 52 258 Tm
+(  refused, and no decision mismatch.) Tj
+/F1 11 Tf
+1 0 0 1 52 244 Tm
+(43. Why not run the live model? Ollama is not installed in the observed) Tj
+/F1 11 Tf
+1 0 0 1 52 230 Tm
+(  environment.) Tj
+/F1 11 Tf
+1 0 0 1 52 216 Tm
+(44. How is hidden-set evaluation handled? No hidden evaluation set is) Tj
+/F1 11 Tf
+1 0 0 1 52 202 Tm
+(  accessed; generalized controls are intended, but generalization is) Tj
+/F1 11 Tf
+1 0 0 1 52 188 Tm
+(  unmeasured.) Tj
+/F1 11 Tf
+1 0 0 1 52 174 Tm
+(45. What are the main limitations? Small Bronze sample, deterministic) Tj
+/F1 11 Tf
+1 0 0 1 52 160 Tm
+(  detection, no keyed/external audit anchor and no recorded video. The) Tj
+/F1 11 Tf
+1 0 0 1 52 146 Tm
+(  dashboard is read-only and smoke-tested. PDF raster rendering is) Tj
+/F1 11 Tf
+1 0 0 1 52 132 Tm
+(  unverified.) Tj
+/F1 11 Tf
+1 0 0 1 52 111 Tm
+(The 45-question source reflects the current implementation. A 2-page A4) Tj
+/F1 11 Tf
+1 0 0 1 52 97 Tm
+(  PDF was generated at 11 pt minimum; independent PDF rendering remains) Tj
+/F1 11 Tf
+1 0 0 1 52 83 Tm
+(  unverified.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Title (Technical QA Preparation) /Producer (ZeroTrust AI local Markdown PDF writer) >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000004819 00000 n 
+0000004945 00000 n 
+0000009589 00000 n 
+0000009715 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info 8 0 R >>
+startxref
+9821
+%%EOF

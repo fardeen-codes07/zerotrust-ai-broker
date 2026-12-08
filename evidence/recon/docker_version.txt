@@ -1,0 +1,4 @@
+COMMAND: docker --version
+Docker version 29.10.1, build c48360f
+
+EXITCODE: 0
